@@ -63,6 +63,14 @@
   .bar input { flex: 1; min-width: 220px; background: #1c141b; color: #e9e2d4; border: 1px solid #5a4250; border-radius: 18px; padding: 8px 16px; font: inherit; font-size: 14px; }
   .bar input:focus { outline: 2px solid #b65a6c; }
   .count { font-size: 13px; color: #8f7f8a; }
+  .recent { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: -10px 0 22px; }
+  .recent[hidden] { display: none; }
+  .recent .lbl { font-size: 13px; color: #8f7f8a; margin-right: 2px; }
+  .chip { display: inline-flex; align-items: center; background: #23324a; border: 1px solid #3d5a85; border-radius: 14px; overflow: hidden; }
+  .chip button { background: none; border: 0; color: #a9c7f0; font: inherit; font-size: 13px; cursor: pointer; padding: 4px 4px 4px 12px; }
+  .chip button.del { padding: 4px 10px 4px 6px; color: #7d93b5; font-size: 15px; line-height: 1; }
+  .chip button:hover { color: #fff; }
+  .recent .clear { background: none; border: 0; color: #8f7f8a; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
   .empty { color: #8f7f8a; padding: 40px 0; text-align: center; }
   footer a { color: #b9a98f; }
   @media (max-width: 900px) {
@@ -85,6 +93,7 @@
   <input id="q" type="search" placeholder="Buscar item, componente ou stat… (ex: evasão, sange)">
   <span class="count" id="count"></span>
 </div>
+<div class="recent" id="recent" hidden></div>
 <div class="grid" id="grid"></div>
 <footer>Dados: <a href="https://midwaymadness.org/antiques">midwaymadness.org/antiques</a> (atualizado 04/12/2026) · Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.</footer>
 <script>
@@ -222,7 +231,40 @@ document.querySelectorAll('.bar button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.bar button').forEach(o => o.classList.toggle('on', o === b));
   filter = b.dataset.f; render();
 });
-document.getElementById('q').oninput = render;
+// ---------- Buscas recentes (salvas no navegador) ----------
+const KEY = 'antiques-recent-searches', MAX = 8;
+const qEl = document.getElementById('q');
+const loadRecent = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+const saveRecent = list => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} renderRecent(); };
+function addRecent(term) {
+  term = term.trim();
+  if (term.length < 2) return;
+  saveRecent([term, ...loadRecent().filter(t => norm(t) !== norm(term))].slice(0, MAX));
+}
+function renderRecent() {
+  const el = document.getElementById('recent'), list = loadRecent();
+  el.hidden = !list.length;
+  el.innerHTML = list.length ? '<span class="lbl">Recentes:</span>' +
+    list.map((t, i) => `<span class="chip"><button data-i="${i}" class="use">${esc(t)}</button><button data-i="${i}" class="del" title="Remover">×</button></span>`).join('') +
+    '<button class="clear">limpar</button>' : '';
+}
+document.getElementById('recent').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const list = loadRecent();
+  if (b.classList.contains('clear')) return saveRecent([]);
+  const t = list[+b.dataset.i];
+  if (b.classList.contains('del')) return saveRecent(list.filter((_, i) => i !== +b.dataset.i));
+  qEl.value = t; render(); addRecent(t);
+};
+// Salva ao apertar Enter ou depois de 1,5s sem digitar (se achou algum item)
+let saveTimer;
+qEl.oninput = () => {
+  render();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { if (document.querySelector('#grid .card')) addRecent(qEl.value); }, 1500);
+};
+qEl.onkeydown = e => { if (e.key === 'Enter') { clearTimeout(saveTimer); addRecent(qEl.value); } };
+renderRecent();
 render();
 </script>
 </body>
