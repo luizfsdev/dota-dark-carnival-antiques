@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Antiques – Midway of Madness (Dota 2 Dark Carnival)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Todos os 27 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #120d14; }
+  body {
+    max-width: 1400px; margin: 0 auto;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #e9e2d4;
+    padding: 36px 40px 40px;
+    background:
+      radial-gradient(ellipse at top, rgba(140,40,60,.35), transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(60,30,90,.35), transparent 60%),
+      #120d14;
+  }
+  header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid #7a2b3a; padding-bottom: 12px; margin-bottom: 24px; }
+  header h1 { font-size: 34px; letter-spacing: 1px; color: #f3c97a; text-transform: uppercase; font-weight: 800; }
+  header .sub { font-size: 16px; color: #b9a98f; }
+  .grid { columns: 2; column-gap: 22px; }
+  .card {
+    break-inside: avoid; margin-bottom: 22px;
+    background: linear-gradient(180deg, #2a1d26 0%, #1c141b 100%);
+    border: 1px solid #4b3340; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,.5);
+  }
+  .top { display: flex; gap: 14px; padding: 14px 16px 12px; background: linear-gradient(90deg, rgba(122,43,58,.45), transparent); }
+  .icon { width: 88px; height: 64px; border-radius: 4px; border: 1px solid #000; box-shadow: 0 0 0 1px #6d5a3c; object-fit: cover; flex: none; }
+  .title { flex: 1; min-width: 0; }
+  .name { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.15; }
+  .meta { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+  .gold { color: #f3c64c; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 5px; }
+  .gold::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe68a, #c8901a); box-shadow: 0 0 0 1px #6b4a00; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #3b2a35; color: #d5c4ae; border: 1px solid #5a4250; }
+  .tag.up { background: #23324a; border-color: #3d5a85; color: #a9c7f0; }
+  .recipe { padding: 0 16px 12px; }
+  .route { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .route .ri { position: relative; }
+  .route img { width: 52px; height: 38px; border-radius: 3px; border: 1px solid #000; box-shadow: 0 0 0 1px #4a3a2a; display: block; }
+  .route .x2 { position: absolute; right: -4px; bottom: -6px; font-size: 12px; font-weight: 800; background: #7a2b3a; color: #fff; padding: 0 4px; border-radius: 6px; }
+  .route .cost { position: absolute; left: 0; right: 0; bottom: -2px; text-align: center; font-size: 11px; font-weight: 700; color: #f3c64c; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+  .plus { color: #b65a6c; font-weight: 800; font-size: 18px; }
+  .or { font-size: 11px; color: #8f7f8a; text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+  .stats { padding: 10px 16px; background: rgba(0,0,0,.25); border-top: 1px solid #3a2833; }
+  .stats li { list-style: none; font-size: 15.5px; line-height: 1.55; }
+  .stats li b { color: #fff; font-weight: 700; }
+  .stats li span { color: #c9b9a4; }
+  .ab { padding: 10px 16px 12px; border-top: 1px solid #3a2833; }
+  .ab + .ab { border-top: 1px dashed #3a2833; }
+  .ab h4 { font-size: 14.5px; color: #f3c97a; display: flex; gap: 8px; align-items: center; margin-bottom: 3px; }
+  .ab h4 em { font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 8px; background: #4a2230; color: #f0a5b4; text-transform: uppercase; letter-spacing: .5px; }
+  .ab h4 em.pass { background: #2a3a2a; color: #a8d7a0; }
+  .ab h4 em.aura { background: #23324a; color: #a9c7f0; }
+  .ab p { font-size: 14px; line-height: 1.45; color: #d8cbb8; }
+  footer { margin-top: 6px; font-size: 13px; color: #8f7f8a; text-align: right; }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+  .bar button { background: #2a1d26; color: #d5c4ae; border: 1px solid #5a4250; border-radius: 18px; padding: 7px 16px; font: inherit; font-size: 14px; cursor: pointer; }
+  .bar button.on { background: #7a2b3a; color: #fff; border-color: #b65a6c; }
+  .bar input { flex: 1; min-width: 220px; background: #1c141b; color: #e9e2d4; border: 1px solid #5a4250; border-radius: 18px; padding: 8px 16px; font: inherit; font-size: 14px; }
+  .bar input:focus { outline: 2px solid #b65a6c; }
+  .count { font-size: 13px; color: #8f7f8a; }
+  .empty { color: #8f7f8a; padding: 40px 0; text-align: center; }
+  footer a { color: #b9a98f; }
+  @media (max-width: 900px) {
+    body { padding: 20px 14px; }
+    .grid { columns: 1; }
+    header { flex-direction: column; gap: 4px; }
+    header h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Antiques · Midway of Madness</h1>
+  <div class="sub">Dota 2 · Dark Carnival — Midway of Madness · Patch 7.42a</div>
+</header>
+<div class="bar">
+  <button data-f="all" class="on">Todos</button>
+  <button data-f="final">Finais</button>
+  <button data-f="up">Melhoráveis</button>
+  <input id="q" type="search" placeholder="Buscar item, componente ou stat… (ex: evasão, sange)">
+  <span class="count" id="count"></span>
+</div>
+<div class="grid" id="grid"></div>
+<footer>Dados: <a href="https://midwaymadness.org/antiques">midwaymadness.org/antiques</a> (atualizado 04/12/2026) · Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.</footer>
+<script>
+const CDN = n => n.startsWith('http') ? n : `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${n}.png`;
+const R = c => ({ i: 'recipe', c });           // pergaminho (receita) com custo
+// route: array of [iconName] / {i, n:2} / R(cost)
+const items = [
+ // ---------- FINAIS ----------
+ { n:"Ballista", i:"ballista", g:"6,500", t:"Final", routes:[["enchanted_quiver","dragon_lance",R("1,800")]],
+   s:["+15 Dano","+15 Agilidade","+10 Força","+10 Inteligência","+400 Alcance de Ataque|(só ranged)"],
+   a:[["Certain Strike","Ativa","Seu próximo ataque causa +250 de dano mágico e nunca erra. Heróis ranged ganham +350 de alcance para esse ataque."],
+      ["Siege Shot","Passiva","Ataques empurram o alvo 50 unidades para trás e causam 65 de dano mágico."]] },
+ { n:"Book of the Dead", i:"demonicon", g:"6,450", t:"Final", routes:[["necronomicon_3",R("1,250")]],
+   s:["+35 Força","+45 Inteligência"],
+   a:[["Greater Demonic Summoning","Ativa","Invoca 2 guerreiros e 2 arqueiros demoníacos por 65s. O Guerreiro queima mana a cada golpe e causa dano mágico a quem o matar. O Arqueiro tem um dispel básico com lentidão e aura passiva de velocidade de movimento."]] },
+ { n:"Devil's Will", i:"https://midwaymadness.org/_a/devils-will.cf46da0878.png", g:"8,500", t:"Final", routes:[["dagon_5",R("1,100")]],
+   s:["+11 Todos os Atributos","+250 Vida","+475 Mana","+210 Alcance de Conjuração"],
+   a:[["Energy Burst","Ativa","Causa 900 de dano mágico base em um inimigo."],
+      ["Profane Power","Passiva","Dar o último golpe em Captains com Energy Burst melhora o item permanentemente: cada nível dá +100 de dano e +30 de alcance. O 1º nível exige 1 Captain; cada nível seguinte exige 1 a mais que o anterior."]] },
+ { n:"Elven Tunic", i:"elven_tunic", g:"5,500", t:"Final", routes:[["pelt_of_the_old_wolf","hyperstone","talisman_of_evasion",R("500")]],
+   s:["+6 Armadura","+30 Velocidade de Movimento","+30% Evasão","+60 Velocidade de Ataque"], a:[] },
+ { n:"Force Boots", i:"force_boots", g:"4,800", t:"Final", routes:[["boots","force_staff","aether_lens"]],
+   s:["+115 Velocidade de Movimento","+30 Regeneração de Vida","+175 Vida","+10 Inteligência","+300 Mana","+2.5 Regeneração de Mana"],
+   a:[["Force","Ativa","Empurra o alvo 750 unidades na direção em que ele está virado. Se usado em aliado, aplica dispel."],
+      ["Aether","Passiva","+200 de alcance de conjuração para habilidades e itens."]] },
+ { n:"Giant's Ring", i:"giants_ring", g:"5,700", t:"Final", routes:[["ring_of_health","reaver","ogre_axe",R("1,200")]],
+   s:["+40 Força","+5 Regeneração de Vida"],
+   a:[["Giant's Foot","Passiva","Você fica maior e anda por cima de unidades. Causa 100% da sua Força como dano mágico por segundo aos inimigos embaixo de você."]] },
+ { n:"Havoc Hammer", i:"havoc_hammer", g:"5,300", t:"Final", routes:[["reaver","chasm_stone","mithril_hammer"]],
+   s:["+35 Dano","+35 Força","+60 Área de Efeito"],
+   a:[["Havoc","Ativa","Puxa inimigos num raio de 400 ao seu redor, aplicando 55% de lentidão por 3s e causando 195 + 1,65× sua Força como dano mágico."]] },
+ { n:"Khanda", i:"angels_demise", g:"4,600", t:"Final", routes:[["phylactery","lesser_crit"]],
+   s:["+6 Todos os Atributos","+5.5 Regeneração de Vida","+2.25 Regeneração de Mana","+32 Dano"],
+   a:[["Empower Spell","Passiva","Magias de dano em alvo único causam +150 + 60% do seu dano de ataque como dano mágico. A parte do dano de ataque tem 30% de chance de crítico de 200%."]] },
+ { n:"Minotaur Horn", i:"minotaur_horn", g:"3,925", t:"Final", routes:[["sange","vanguard","wind_lace"]],
+   s:["+20 Força","+25% Resistência a Lentidão","+350 Vida","+6 Regeneração de Vida","+25 Velocidade de Movimento"],
+   a:[["Stampede","Ativa","Investe contra um inimigo com +900 de velocidade de movimento, atordoando-o por 1,5s ao chegar. Inimigos no caminho são empurrados e sofrem 25% da sua velocidade de movimento como dano mágico. Imune a debuffs durante a investida e por 3s depois."]] },
+ { n:"Paladin Sword", i:"paladin_sword", g:"4,950", t:"Final", routes:[["sange","vampire_fangs",R("1,000")]],
+   s:["+45 Dano","+20 Força","+30% Resistência a Lentidão","+15% Restauração de Vida","+20% Roubo de Vida","+10% Roubo de Vida Mágico"], a:[] },
+ { n:"Penta-Edged Sword", i:"penta_edged_sword", g:"6,500", t:"Final", routes:[["broom_handle","broadsword","relic",R("1,500")]],
+   s:["+87 Dano","+7 Armadura","+100 Alcance de Ataque|(só melee)"],
+   a:[["Maiming Strike","Ativa","Seu próximo ataque é um crítico de 185% e aplica lentidão de 40% de velocidade de movimento e 60 de velocidade de ataque por 3s."]] },
+ { n:"Prince's Knife", i:"princes_knife", g:"4,700", t:"Final", routes:[["falcon_blade","mage_slayer",R("750")]],
+   s:["+200 Vida","+18% Resistência Mágica","+5.5 Regeneração de Vida","+4.3 Regeneração de Mana","+26 Dano"],
+   a:[["Hex","Ativa","Seu próximo ataque transforma o alvo (hex) por 1,5s. Se atingir vários inimigos de uma vez, todos são transformados. Inimigos imunes a controle sofrem 200 de dano mágico."],
+      ["Mage Slayer","Passiva","Ataques queimam o inimigo causando 35 de dano mágico por segundo durante 3s."]] },
+ { n:"Slippers of the Abyss", i:"slippers_of_the_abyss", g:"5,800", t:"Final", routes:[["phase_boots","mask_of_madness","talisman_of_evasion",R("1,150")]],
+   s:["+65 Velocidade de Movimento","+50 Dano|(melee) / +25 (ranged)","+6 Armadura","+25% Roubo de Vida","+20% Evasão"],
+   a:[["Aqueous Rush","Ativa","Atravessa unidades e ganha +30% de velocidade de movimento, +110 de velocidade de ataque e +30% de resistência a lentidão por 4s. Heróis ranged ganham +15% de velocidade de movimento e +15% de resistência a lentidão."]] },
+ { n:"Spell Prism", i:"spell_prism", g:"5,400", t:"Final", routes:[["quickening_charm","ultimate_orb",R("600")]],
+   s:["+15 Todos os Atributos","+20% Redução de Recarga","+8 Regeneração de Vida","+4 Regeneração de Mana"],
+   a:[["Cooldown Reduction","Passiva","Reduz a recarga de habilidades e itens em 20%. Acumula com Octarine Core."]] },
+ { n:"Telescope", i:"spy_gadget", g:"5,675", t:"Final", routes:[["keen_optic","aether_lens","ultimate_orb"]],
+   s:["+325 Mana","+4 Regeneração de Mana","+20 Inteligência","+15 Agilidade","+15 Força","+150 Alcance de Conjuração"],
+   a:[["Prescient Aura","Aura","Aliados a até 1200 unidades ganham +150 de alcance de conjuração. Aliados ranged também ganham +150 de alcance de ataque."]] },
+ { n:"Timeless Relic", i:"timeless_relic", g:"4,650", t:"Final", routes:[["fairys_trinket","mystic_staff",R("1,000")]],
+   s:["+225 Vida","+35 Inteligência","+15% Amplificação de Magia","+15% Duração de Debuffs","+5% Redução de Custo de Mana"], a:[] },
+ { n:"Treads of Ermacor", i:"treads_of_ermacor", g:"5,400", t:"Final", routes:[["power_treads","vambrace",R("2,000")]],
+   s:["+70 Velocidade de Movimento","+30 Velocidade de Ataque","+12 Todos os Atributos","+30 Atributo Selecionado"],
+   a:[["Switch Attribute","Ativa","Alterna o +30 entre Força, Agilidade e Inteligência; os outros recebem +12. Força: +275 Vida e +5 Regen. de Vida. Agilidade: +8 Armadura e +40 Vel. de Ataque. Inteligência: +12% Mana Máxima e +5 Regen. de Mana. Bônus de velocidade de várias botas não acumulam."]] },
+ { n:"Trickster Cloak", i:"trickster_cloak", g:"5,925", t:"Final", routes:[["solar_crest","glimmer_cape",R("1,200")]],
+   s:["+10 Armadura","+35 Velocidade de Movimento","+25% Resistência Mágica","+225 Vida","+225 Mana"],
+   a:[["Glimmering Crest","Ativa","Você e um aliado ganham 5,5 de armadura, 60 de velocidade de ataque, 25% de velocidade de movimento e uma barreira que absorve até 550 de dano por 7s. Após 0,5s ficam invisíveis com +20 de velocidade de movimento. Pode ser usado canalizando."]] },
+ { n:"Trident", i:"trident", g:"7,000", t:"Final", routes:[["kaya","sange","yasha",R("1,000")],["kaya_and_sange","yasha",R("1,000")],["sange_and_yasha","kaya",R("1,000")],["yasha_and_kaya","sange",R("1,000")]],
+   s:["+30 Todos os Atributos","+30 Dano","+30% Resistência a Status","+30% Resistência a Lentidão","+30% Restauração de Vida","+30 Velocidade de Ataque","+15% Velocidade de Movimento","+15% Amplificação de Magia","+30% Ampl. de Regeneração de Mana","+30% Velocidade de Conjuração"], a:[] },
+ { n:"Wand of the Brine", i:"wand_of_the_brine", g:"5,500", t:"Final", routes:[["mystic_staff","kaya",R("600")]],
+   s:["+50 Inteligência","+10% Amplificação de Magia","+20% Ampl. de Regeneração de Mana"],
+   a:[["Brinefoam","Ativa","Coloca um aliado numa bolha protetora por 3s, deixando-o invulnerável e curando 130 de vida por segundo."]] },
+ { n:"Watcher's Gaze", i:"watchers_gaze", g:"5,975", t:"Final", routes:[["desolator","helm_of_iron_will",R("1,500")]],
+   s:["+80 Dano","+8 Armadura","+8 Regeneração de Vida"],
+   a:[["Stone Gaze","Ativa","Inimigos no seu cone frontal viram pedra e sofrem +25% de dano físico por 4s."],
+      ["Corruption","Passiva","Seus ataques reduzem a armadura do alvo em 8 por 7s."],
+      ["Soul Stealer","Passiva","+2 de dano cada vez que um herói inimigo morre sob efeito de Corruption (máx. 35)."]] },
+ // ---------- MELHORÁVEIS ----------
+ { n:"Vambrace", i:"vambrace", g:"2,000", t:"Treads of Ermacor", up:1, routes:[[{i:"bracer",n:2},R("990")],[{i:"null_talisman",n:2},R("990")],[{i:"wraith_band",n:2},R("990")]],
+   s:["+15 Atributo Selecionado","+10 Todos os Atributos"],
+   a:[["Switch Attribute","Ativa","Alterna qual atributo recebe o bônus maior (+15)."]] },
+ { n:"Enchanted Quiver", i:"enchanted_quiver", g:"2,700", t:"Ballista", up:1, routes:[["broadsword","staff_of_wizardry",R("700")]],
+   s:["+16 Dano","+12 Inteligência","+85 Alcance de Ataque|(só ranged)"],
+   a:[["Certain Strike","Ativa","Seu próximo ataque nunca erra e causa +275 de dano mágico. Heróis ranged ganham alcance extra."]] },
+ { n:"Fairy's Trinket", i:"fairys_trinket", g:"850", t:"Timeless Relic", up:1, routes:[["fluffy_hat","mantle",R("460")]],
+   s:["+175 Vida","+5 Inteligência","+5% Amplificação de Magia","+5% Redução de Custo de Mana"], a:[] },
+ { n:"Keen Optic", i:"keen_optic", g:"600", t:"Telescope", up:1, routes:[["sobi_mask","mantle",R("200")]],
+   s:["+1.4 Regeneração de Mana","+5 Inteligência","+85 Alcance de Conjuração"], a:[] },
+ { n:"Pelt of the Old Wolf", i:"pelt_of_the_old_wolf", g:"1,700", t:"Elven Tunic", up:1, routes:[["wind_lace","ring_of_protection","talisman_of_evasion"]],
+   s:["+4 Armadura","+25 Velocidade de Movimento","+16% Evasão"], a:[] },
+ { n:"Quickening Charm", i:"quickening_charm", g:"2,000", t:"Spell Prism", up:1, routes:[["pers",R("600")]],
+   s:["+12% Redução de Recarga","+7.5 Regeneração de Vida","+2.75 Regeneração de Mana"], a:[] },
+];
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const comp = c => {
+  if (typeof c === 'string') return `<div class="ri"><img src="${CDN(c)}"></div>`;
+  if (c.c) return `<div class="ri"><img src="${CDN(c.i)}"><div class="cost">${c.c}</div></div>`;
+  return `<div class="ri"><img src="${CDN(c.i)}"><div class="x2">×${c.n}</div></div>`;
+};
+const stat = s => {
+  const [a, b] = s.split('|');
+  const m = a.match(/^([+\-][\d.,%]+)\s(.*)$/);
+  const main = m ? `<b>${m[1]}</b> ${esc(m[2])}` : esc(a);
+  return `<li>${main}${b ? ` <span>${esc(b)}</span>` : ''}</li>`;
+};
+const kind = k => k === 'Passiva' ? 'pass' : k === 'Aura' ? 'aura' : '';
+
+const card = x => `
+  <div class="card">
+    <div class="top">
+      <img class="icon" src="${CDN(x.i)}">
+      <div class="title">
+        <div class="name">${esc(x.n)}</div>
+        <div class="meta">
+          <div class="gold">${x.g}</div>
+          ${x.up ? `<span class="tag up">Melhora para ${esc(x.t)}</span>` : ''}
+          ${x.routes.length > 1 ? `<span class="tag">${x.routes.length} receitas</span>` : ''}
+        </div>
+      </div>
+    </div>
+    <div class="recipe">
+      ${x.routes.map((r, i) => `${i ? '<div class="or">ou</div>' : ''}<div class="route">${r.map(comp).join('<span class="plus">+</span>')}</div>`).join('')}
+    </div>
+    <ul class="stats">${x.s.map(stat).join('')}</ul>
+    ${x.a.map(([n, k, d]) => `<div class="ab"><h4>${esc(n)} <em class="${kind(k)}">${k}</em></h4><p>${esc(d)}</p></div>`).join('')}
+  </div>`;
+
+let filter = 'all';
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const hay = x => norm([x.n, x.t, ...x.s, ...x.a.flat(), ...x.routes.flat().map(c => typeof c === 'string' ? c : c.i)].join(' ').replace(/_/g, ' '));
+function render() {
+  const q = norm(document.getElementById('q').value.trim());
+  const list = items.filter(x => (filter === 'all' || (filter === 'up') === !!x.up) && (!q || hay(x).includes(q)));
+  document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">Nenhum item encontrado.</div>';
+  document.getElementById('count').textContent = `${list.length} de ${items.length} itens`;
+}
+document.querySelectorAll('.bar button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.bar button').forEach(o => o.classList.toggle('on', o === b));
+  filter = b.dataset.f; render();
+});
+document.getElementById('q').oninput = render;
+render();
+</script>
+</body>
+</html>
