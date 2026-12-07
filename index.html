@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" id="html">
 <head>
 <meta charset="utf-8">
 <title>Antiques – Midway of Madness (Dota 2 Dark Carnival)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Todos os 27 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.">
+<meta name="description" id="mdesc" content="Todos os 27 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #120d14; }
@@ -73,10 +73,17 @@
   .recent .clear { background: none; border: 0; color: #8f7f8a; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
   .empty { color: #8f7f8a; padding: 40px 0; text-align: center; }
   footer a { color: #b9a98f; }
+  header .right { display: flex; align-items: center; gap: 16px; }
+  .langs { display: flex; gap: 6px; }
+  .flag { width: 40px; height: 28px; padding: 0; border-radius: 5px; border: 2px solid transparent; background: none; cursor: pointer; opacity: .45; transition: opacity .15s, border-color .15s; overflow: hidden; }
+  .flag svg { width: 100%; height: 100%; display: block; }
+  .flag:hover { opacity: .85; }
+  .flag.on { opacity: 1; border-color: #f3c97a; }
   @media (max-width: 900px) {
     body { padding: 20px 14px; }
     .grid { columns: 1; }
-    header { flex-direction: column; gap: 4px; }
+    header { flex-direction: column; gap: 8px; }
+    header .right { width: 100%; justify-content: space-between; }
     header h1 { font-size: 26px; }
   }
 </style>
@@ -84,7 +91,13 @@
 <body>
 <header>
   <h1>Antiques · Midway of Madness</h1>
-  <div class="sub">Dota 2 · Dark Carnival — Midway of Madness · Patch 7.42a</div>
+  <div class="right">
+    <div class="sub">Dota 2 · Dark Carnival — Midway of Madness · Patch 7.42a</div>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button class="flag" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#009c3b"/><path d="M14 2.4 25.6 10 14 17.6 2.4 10z" fill="#ffdf00"/><circle cx="14" cy="10" r="4.7" fill="#002776"/><path d="M9.5 9.2c3.1-.7 6.4-.2 9 1.4" stroke="#fff" stroke-width=".9" fill="none"/></svg></button>
+      <button class="flag" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#b22234"/><path d="M0 2.31h28M0 5.38h28M0 8.46h28M0 11.54h28M0 14.62h28M0 17.69h28" stroke="#fff" stroke-width="1.54"/><rect width="11.2" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".55"/><circle cx="5.6" cy="2" r=".55"/><circle cx="9.2" cy="2" r=".55"/><circle cx="3.8" cy="4.2" r=".55"/><circle cx="7.4" cy="4.2" r=".55"/><circle cx="2" cy="6.4" r=".55"/><circle cx="5.6" cy="6.4" r=".55"/><circle cx="9.2" cy="6.4" r=".55"/><circle cx="3.8" cy="8.6" r=".55"/><circle cx="7.4" cy="8.6" r=".55"/></g></svg></button>
+    </div>
+  </div>
 </header>
 <div class="bar">
   <button data-f="all" class="on">Todos</button>
@@ -95,7 +108,7 @@
 </div>
 <div class="recent" id="recent" hidden></div>
 <div class="grid" id="grid"></div>
-<footer>Dados: <a href="https://midwaymadness.org/antiques">midwaymadness.org/antiques</a> (atualizado 04/12/2026) · Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.</footer>
+<footer id="footer"></footer>
 <script>
 const CDN = n => n.startsWith('http') ? n : `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${n}.png`;
 const R = c => ({ i: 'recipe', c });           // pergaminho (receita) com custo
@@ -184,6 +197,83 @@ const items = [
    s:["+12% Redução de Recarga","+7.5 Regeneração de Vida","+2.75 Regeneração de Mana"], a:[] },
 ];
 
+// ---------- English text (stats + ability descriptions, same order as PT) ----------
+const EN = {
+ "Ballista": { s:["+15 Damage","+15 Agility","+10 Strength","+10 Intelligence","+400 Attack Range|(ranged only)"],
+   a:["Empowers your next attack with 250 bonus magical damage and True Strike. Ranged attackers get +350 bonus range for that attack.",
+      "Attacks knock the target back 50 units and deal 65 magical damage."] },
+ "Book of the Dead": { s:["+35 Strength","+45 Intelligence"],
+   a:["Summons 2 demonic warriors and 2 demonic archers for 65s. The Warrior burns mana on every hit and deals magical damage to whoever kills it. The Archer has a basic dispel with a slow and a passive movement speed aura."] },
+ "Devil's Will": { s:["+11 All Attributes","+250 Health","+475 Mana","+210 Cast Range"],
+   a:["Deals 900 base magical damage to one enemy.",
+      "Last-hitting Captains with Energy Burst permanently upgrades the item: each level adds +100 damage and +30 cast range. The first level takes 1 Captain kill; each following level takes 1 more than the previous."] },
+ "Elven Tunic": { s:["+6 Armor","+30 Movement Speed","+30% Evasion","+60 Attack Speed"], a:[] },
+ "Force Boots": { s:["+115 Movement Speed","+30 Health Regeneration","+175 Health","+10 Intelligence","+300 Mana","+2.5 Mana Regeneration"],
+   a:["Pushes the target 750 units in the direction it is facing. Dispels if cast on an ally.",
+      "+200 cast range for abilities and items."] },
+ "Giant's Ring": { s:["+40 Strength","+5 Health Regeneration"],
+   a:["Grow larger and walk over units. Deals 100% of your Strength as magical damage per second to enemies beneath you."] },
+ "Havoc Hammer": { s:["+35 Damage","+35 Strength","+60 Area of Effect"],
+   a:["Pulls enemies within 400 range toward you, slowing them by 55% for 3s and dealing 195 + 1.65× your Strength as magical damage."] },
+ "Khanda": { s:["+6 All Attributes","+5.5 Health Regeneration","+2.25 Mana Regeneration","+32 Damage"],
+   a:["Single-target damaging spells deal an extra 150 + 60% of your attack damage as magical damage. The attack damage portion has a 30% chance to crit for 200%."] },
+ "Minotaur Horn": { s:["+20 Strength","+25% Slow Resistance","+350 Health","+6 Health Regeneration","+25 Movement Speed"],
+   a:["Charges toward an enemy at +900 movement speed, stunning it for 1.5s on arrival. Enemies you charge through are bashed aside and take 25% of your movement speed as magical damage. Debuff immune during the charge and for 3s after."] },
+ "Paladin Sword": { s:["+45 Damage","+20 Strength","+30% Slow Resistance","+15% Health Restoration","+20% Lifesteal","+10% Spell Lifesteal"], a:[] },
+ "Penta-Edged Sword": { s:["+87 Damage","+7 Armor","+100 Attack Range|(melee only)"],
+   a:["Your next attack is a 185% critical strike that slows the target by 40% movement speed and 60 attack speed for 3s."] },
+ "Prince's Knife": { s:["+200 Health","+18% Magic Resistance","+5.5 Health Regeneration","+4.3 Mana Regeneration","+26 Damage"],
+   a:["Your next attack hexes the target for 1.5s. If it hits several enemies at once, all of them are hexed. Enemies that can't be crowd-controlled take 200 magical damage instead.",
+      "Attacks burn enemies for 35 magical damage per second for 3s."] },
+ "Slippers of the Abyss": { s:["+65 Movement Speed","+50 Damage|(melee) / +25 (ranged)","+6 Armor","+25% Lifesteal","+20% Evasion"],
+   a:["Phase through units and gain +30% movement speed, +110 attack speed and +30% slow resistance for 4s. Ranged heroes get +15% movement speed and +15% slow resistance instead."] },
+ "Spell Prism": { s:["+15 All Attributes","+20% Cooldown Reduction","+8 Health Regeneration","+4 Mana Regeneration"],
+   a:["Reduces ability and item cooldowns by 20%. Stacks with Octarine Core."] },
+ "Telescope": { s:["+325 Mana","+4 Mana Regeneration","+20 Intelligence","+15 Agility","+15 Strength","+150 Cast Range"],
+   a:["Allies within 1200 units gain +150 cast range. Ranged allies also gain +150 attack range."] },
+ "Timeless Relic": { s:["+225 Health","+35 Intelligence","+15% Spell Amplification","+15% Debuff Duration","+5% Manacost Reduction"], a:[] },
+ "Treads of Ermacor": { s:["+70 Movement Speed","+30 Attack Speed","+12 All Attributes","+30 Selected Attribute"],
+   a:["Switches the +30 between Strength, Agility and Intelligence; the others get +12. Strength: +275 Health and +5 Health Regen. Agility: +8 Armor and +40 Attack Speed. Intelligence: +12% Max Mana and +5 Mana Regen. Movement speed from multiple boots doesn't stack."] },
+ "Trickster Cloak": { s:["+10 Armor","+35 Movement Speed","+25% Magic Resistance","+225 Health","+225 Mana"],
+   a:["You and an ally gain 5.5 armor, 60 attack speed, 25% movement speed and a barrier absorbing up to 550 damage for 7s. After 0.5s both turn invisible with +20 movement speed. Can be cast while channeling."] },
+ "Trident": { s:["+30 All Attributes","+30 Damage","+30% Status Resistance","+30% Slow Resistance","+30% Health Restoration","+30 Attack Speed","+15% Movement Speed","+15% Spell Amplification","+30% Mana Regen Amplification","+30% Cast Speed"], a:[] },
+ "Wand of the Brine": { s:["+50 Intelligence","+10% Spell Amplification","+20% Mana Regen Amplification"],
+   a:["Puts an ally in a protective bubble for 3s, making it invulnerable and healing 130 health per second."] },
+ "Watcher's Gaze": { s:["+80 Damage","+8 Armor","+8 Health Regeneration"],
+   a:["Enemies in your frontal cone are turned to stone and take +25% physical damage for 4s.",
+      "Your attacks reduce the target's armor by 8 for 7s.",
+      "+2 damage each time an enemy hero dies while affected by Corruption (max 35)."] },
+ "Vambrace": { s:["+15 Selected Attribute","+10 All Attributes"],
+   a:["Cycles which attribute gets the larger bonus (+15)."] },
+ "Enchanted Quiver": { s:["+16 Damage","+12 Intelligence","+85 Attack Range|(ranged only)"],
+   a:["Your next attack never misses and deals +275 magical damage. Ranged heroes get extra reach."] },
+ "Fairy's Trinket": { s:["+175 Health","+5 Intelligence","+5% Spell Amplification","+5% Manacost Reduction"], a:[] },
+ "Keen Optic": { s:["+1.4 Mana Regeneration","+5 Intelligence","+85 Cast Range"], a:[] },
+ "Pelt of the Old Wolf": { s:["+4 Armor","+25 Movement Speed","+16% Evasion"], a:[] },
+ "Quickening Charm": { s:["+12% Cooldown Reduction","+7.5 Health Regeneration","+2.75 Mana Regeneration"], a:[] },
+};
+
+// ---------- Interface text ----------
+const UI = {
+  pt: { all:'Todos', final:'Finais', up:'Melhoráveis', ph:'Buscar item, componente ou stat… (ex: evasão, sange)',
+        count:(n,t)=>`${n} de ${t} itens`, empty:'Nenhum item encontrado.', recent:'Recentes:', clear:'limpar', remove:'Remover',
+        upTo:'Melhora para', recipes:n=>`${n} receitas`, or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
+        footer:'Dados: <a href="https://midwaymadness.org/antiques">midwaymadness.org/antiques</a> (atualizado 04/12/2026) · Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.',
+        desc:'Todos os 27 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.' },
+  en: { all:'All', final:'Final', up:'Upgradable', ph:'Search item, component or stat… (e.g. evasion, sange)',
+        count:(n,t)=>`${n} of ${t} items`, empty:'No items found.', recent:'Recent:', clear:'clear', remove:'Remove',
+        upTo:'Upgrades to', recipes:n=>`${n} recipes`, or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
+        footer:'Data: <a href="https://midwaymadness.org/antiques">midwaymadness.org/antiques</a> (updated Dec 4, 2026) · Icons and names © Valve Corporation · Fan site, not affiliated with Valve.',
+        desc:'All 27 Midway of Madness Antiques (Dota 2 Dark Carnival) with recipes, stats and abilities.' },
+};
+const LANG_KEY = 'antiques-lang';
+let lang = (() => { try { const v = localStorage.getItem(LANG_KEY); if (v === 'pt' || v === 'en') return v; } catch {} return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en'; })();
+const T = () => UI[lang];
+// Returns item text in the current language
+const tx = x => lang === 'en' && EN[x.n]
+  ? { s: EN[x.n].s, a: x.a.map(([n, k], i) => [n, k, EN[x.n].a[i]]) }
+  : { s: x.s, a: x.a };
+
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const comp = c => {
   if (typeof c === 'string') return `<div class="ri"><img src="${CDN(c)}"></div>`;
@@ -198,7 +288,7 @@ const stat = s => {
 };
 const kind = k => k === 'Passiva' ? 'pass' : k === 'Aura' ? 'aura' : '';
 
-const card = x => `
+const card = x => { const L = tx(x), t = T(); return `
   <div class="card">
     <div class="top">
       <img class="icon" src="${CDN(x.i)}">
@@ -206,29 +296,29 @@ const card = x => `
         <div class="name">${esc(x.n)}</div>
         <div class="meta">
           <div class="gold">${x.g}</div>
-          ${x.up ? `<span class="tag up">Melhora para ${esc(x.t)}</span>` : ''}
-          ${x.routes.length > 1 ? `<span class="tag">${x.routes.length} receitas</span>` : ''}
+          ${x.up ? `<span class="tag up">${t.upTo} ${esc(x.t)}</span>` : ''}
+          ${x.routes.length > 1 ? `<span class="tag">${t.recipes(x.routes.length)}</span>` : ''}
         </div>
       </div>
     </div>
     <div class="recipe">
-      ${x.routes.map((r, i) => `${i ? '<div class="or">ou</div>' : ''}<div class="route">${r.map(comp).join('<span class="plus">+</span>')}</div>`).join('')}
+      ${x.routes.map((r, i) => `${i ? `<div class="or">${t.or}</div>` : ''}<div class="route">${r.map(comp).join('<span class="plus">+</span>')}</div>`).join('')}
     </div>
-    <ul class="stats">${x.s.map(stat).join('')}</ul>
-    ${x.a.map(([n, k, d]) => `<div class="ab"><h4>${esc(n)} <em class="${kind(k)}">${k}</em></h4><p>${esc(d)}</p></div>`).join('')}
-  </div>`;
+    <ul class="stats">${L.s.map(stat).join('')}</ul>
+    ${L.a.map(([n, k, d]) => `<div class="ab"><h4>${esc(n)} <em class="${kind(k)}">${t.kinds[k]}</em></h4><p>${esc(d)}</p></div>`).join('')}
+  </div>`; };
 
 let filter = 'all';
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const hay = x => norm([x.n, x.t, ...x.s, ...x.a.flat(), ...x.routes.flat().map(c => typeof c === 'string' ? c : c.i)].join(' ').replace(/_/g, ' '));
+const hay = x => norm([x.n, x.t, ...x.s, ...x.a.flat(), ...(EN[x.n] ? [...EN[x.n].s, ...EN[x.n].a] : []), ...x.routes.flat().map(c => typeof c === 'string' ? c : c.i)].join(' ').replace(/_/g, ' '));
 function render() {
   const q = norm(document.getElementById('q').value.trim());
   const list = items.filter(x => (filter === 'all' || (filter === 'up') === !!x.up) && (!q || hay(x).includes(q)));
-  document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">Nenhum item encontrado.</div>';
-  document.getElementById('count').textContent = `${list.length} de ${items.length} itens`;
+  document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">${T().empty}</div>`;
+  document.getElementById('count').textContent = T().count(list.length, items.length);
 }
-document.querySelectorAll('.bar button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.bar button').forEach(o => o.classList.toggle('on', o === b));
+document.querySelectorAll('.bar button[data-f]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.bar button[data-f]').forEach(o => o.classList.toggle('on', o === b));
   filter = b.dataset.f; render();
 });
 // ---------- Buscas recentes (salvas no navegador) ----------
@@ -244,9 +334,9 @@ function addRecent(term) {
 function renderRecent() {
   const el = document.getElementById('recent'), list = loadRecent();
   el.hidden = !list.length;
-  el.innerHTML = list.length ? '<span class="lbl">Recentes:</span>' +
-    list.map((t, i) => `<span class="chip"><button data-i="${i}" class="use">${esc(t)}</button><button data-i="${i}" class="del" title="Remover">×</button></span>`).join('') +
-    '<button class="clear">limpar</button>' : '';
+  el.innerHTML = list.length ? `<span class="lbl">${T().recent}</span>` +
+    list.map((t, i) => `<span class="chip"><button data-i="${i}" class="use">${esc(t)}</button><button data-i="${i}" class="del" title="${T().remove}">×</button></span>`).join('') +
+    `<button class="clear">${T().clear}</button>` : '';
 }
 document.getElementById('recent').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -264,8 +354,22 @@ qEl.oninput = () => {
   saveTimer = setTimeout(() => { if (document.querySelector('#grid .card')) addRecent(qEl.value); }, 1500);
 };
 qEl.onkeydown = e => { if (e.key === 'Enter') { clearTimeout(saveTimer); addRecent(qEl.value); } };
-renderRecent();
-render();
+function applyLang() {
+  const t = T();
+  document.getElementById('html').lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.getElementById('mdesc').content = t.desc;
+  document.querySelectorAll('.bar button[data-f]').forEach(b => b.textContent = t[b.dataset.f]);
+  qEl.placeholder = t.ph;
+  document.getElementById('footer').innerHTML = t.footer;
+  document.querySelectorAll('.flag').forEach(f => { f.classList.toggle('on', f.dataset.lang === lang); f.setAttribute('aria-pressed', f.dataset.lang === lang); });
+  renderRecent(); render();
+}
+document.querySelectorAll('.flag').forEach(f => f.onclick = () => {
+  lang = f.dataset.lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
+  applyLang();
+});
+applyLang();
 </script>
 </body>
 </html>
