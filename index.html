@@ -32,6 +32,8 @@
   .icon { width: 88px; height: 64px; border-radius: 4px; border: 1px solid #000; box-shadow: 0 0 0 1px #6d5a3c; object-fit: cover; flex: none; }
   .title { flex: 1; min-width: 0; }
   .name { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.15; }
+  .orig { font-size: 12.5px; color: #9d8d98; margin-top: 1px; letter-spacing: .3px; }
+  .name sup { color: #f3c97a; font-size: 14px; margin-left: 2px; cursor: help; }
   .meta { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
   .gold { color: #f3c64c; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 5px; }
   .gold::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe68a, #c8901a); box-shadow: 0 0 0 1px #6b4a00; }
@@ -253,12 +255,19 @@ const EN = {
  "Quickening Charm": { s:["+12% Cooldown Reduction","+7.5 Health Regeneration","+2.75 Mana Regeneration"], a:[] },
 };
 
+// ---------- Item names [English, Portuguese] (official PT-BR from dota2.com datafeed) ----------
+const ICON = {"aether_lens": ["Aether Lens", "Lente do Éter"], "angels_demise": ["Khanda", "Khanda"], "ballista": ["Ballista", "Balista"], "boots": ["Boots of Speed", "Botas de Velocidade"], "bracer": ["Bracer", "Braçadeira"], "broadsword": ["Broadsword", "Espada Larga"], "broom_handle": ["Broom Handle", "Cabo de Vassoura"], "chasm_stone": ["Chasm Stone", "Pedra do Abismo"], "dagon_5": ["Dagon", "Dagon"], "demonicon": ["Book of the Dead", "Livro dos Mortos"], "desolator": ["Desolator", "Desoladora"], "dragon_lance": ["Dragon Lance", "Lança Dracônica"], "elven_tunic": ["Elven Tunic", "Túnica Élfica"], "enchanted_quiver": ["Enchanted Quiver", "Aljava Encantada"], "falcon_blade": ["Falcon Blade", "Lâmina do Falcão"], "fluffy_hat": ["Fluffy Hat", "Chapéu Fofinho"], "force_boots": ["Force Boots", "Botas de Força"], "force_staff": ["Force Staff", "Cajado de Força"], "giants_ring": ["Giant's Ring", "Anel do Gigante"], "glimmer_cape": ["Glimmer Cape", "Capa Cintilante"], "havoc_hammer": ["Havoc Hammer", "Martelo da Destruição"], "helm_of_iron_will": ["Helm of Iron Will", "Elmo da Vontade Férrea"], "hyperstone": ["Hyperstone", "Pedra do Ímpeto"], "kaya": ["Kaya", "Kaya"], "kaya_and_sange": ["Kaya and Sange", "Kaya e Sange"], "keen_optic": ["Keen Optic", "Visor Keen"], "lesser_crit": ["Crystalys", "Cristális"], "mage_slayer": ["Mage Slayer", "Assassina de Magos"], "mantle": ["Mantle of Intelligence", "Manto da Inteligência"], "mask_of_madness": ["Mask of Madness", "Máscara da Loucura"], "minotaur_horn": ["Minotaur Horn", "Chifre de Minotauro"], "mithril_hammer": ["Mithril Hammer", "Martelo de Mítrio"], "mystic_staff": ["Mystic Staff", "Cajado Místico"], "necronomicon_3": ["Necronomicon", "Necronomicon"], "null_talisman": ["Null Talisman", "Talismã Nulo"], "ogre_axe": ["Ogre Axe", "Machado do Ogro"], "paladin_sword": ["Paladin Sword", "Espada Paladina"], "penta_edged_sword": ["Penta-Edged Sword", "Espada Pentalaminada"], "pers": ["Perseverance", "Perseverança"], "phase_boots": ["Phase Boots", "Botas de Fase"], "phylactery": ["Phylactery", "Filactério"], "power_treads": ["Power Treads", "Coturnos do Poder"], "princes_knife": ["Prince's Knife", "Faca do Príncipe"], "quickening_charm": ["Quickening Charm", "Amuleto da Aceleração"], "reaver": ["Reaver", "Devastador"], "relic": ["Sacred Relic", "Relíquia Sagrada"], "ring_of_health": ["Ring of Health", "Anel de Vida"], "ring_of_protection": ["Ring of Protection", "Anel de Proteção"], "sange": ["Sange", "Sange"], "sange_and_yasha": ["Sange and Yasha", "Sange e Yasha"], "sobi_mask": ["Sage's Mask", "Máscara do Sábio"], "solar_crest": ["Solar Crest", "Brasão Solar"], "spell_prism": ["Spell Prism", "Prisma Enfeitiçado"], "spy_gadget": ["Telescope", "Telescópio"], "staff_of_wizardry": ["Staff of Wizardry", "Cajado da Feitiçaria"], "talisman_of_evasion": ["Talisman of Evasion", "Talismã de Evasão"], "timeless_relic": ["Timeless Relic", "Relíquia Atemporal"], "trickster_cloak": ["Trickster Cloak", "Capa do Trapaceiro"], "trident": ["Trident", "Tridente"], "ultimate_orb": ["Ultimate Orb", "Orbe Supremo"], "vambrace": ["Vambrace", "Avambraço"], "vampire_fangs": ["Vampire Fangs", "Presas Vampíricas"], "vanguard": ["Vanguard", "Vanguarda"], "wind_lace": ["Wind Lace", "Fita Eólica"], "wraith_band": ["Wraith Band", "Tiara Assombrada"], "yasha": ["Yasha", "Yasha"], "yasha_and_kaya": ["Yasha and Kaya", "Yasha e Kaya"], "fairys_trinket": ["Fairy's Trinket", "Pingente de Fada"], "recipe": ["Recipe", "Receita"], "slippers_of_the_abyss": ["Slippers of the Abyss", "Sapatilhas do Abismo"], "treads_of_ermacor": ["Treads of Ermacor", "Coturnos de Ermacor"], "wand_of_the_brine": ["Wand of the Brine", "Varinha da Maresia"], "watchers_gaze": ["Watcher's Gaze", "Olhar do Vigia"], "pelt_of_the_old_wolf": ["Pelt of the Old Wolf", "Pele do Velho Lobo"]};
+const UNOFFICIAL = {"Devil's Will": "Vontade do Diabo", "Slippers of the Abyss": "Sapatilhas do Abismo", "Treads of Ermacor": "Coturnos de Ermacor", "Wand of the Brine": "Varinha da Maresia", "Watcher's Gaze": "Olhar do Vigia", "Pelt of the Old Wolf": "Pele do Velho Lobo"};
+const PT_NAME = {}; Object.values(ICON).forEach(([e, p]) => PT_NAME[e] = p); Object.assign(PT_NAME, UNOFFICIAL);
+const iname = n => lang === 'pt' ? (PT_NAME[n] || n) : n;           // item name by English name
+const cname = i => ICON[i] ? ICON[i][lang === 'pt' ? 1 : 0] : '';    // component name by icon
+
 // ---------- Interface text ----------
 const UI = {
   pt: { all:'Todos', final:'Finais', up:'Melhoráveis', ph:'Buscar item, componente ou stat… (ex: evasão, sange)',
         count:(n,t)=>`${n} de ${t} itens`, empty:'Nenhum item encontrado.', recent:'Recentes:', clear:'limpar', remove:'Remover',
         upTo:'Melhora para', recipes:n=>`${n} receitas`, or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
-        footer:'Dados: <a href="https://midwaymadness.org/antiques">midwaymadness.org/antiques</a> (atualizado 04/12/2026) · Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.',
+        footer:'Nomes em português: oficiais da Valve (dota2.com); * = tradução não oficial, item ainda sem nome em PT-BR no jogo.<br>Dados: <a href="https://midwaymadness.org/antiques">midwaymadness.org/antiques</a> (atualizado 04/12/2026) · Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.',
         desc:'Todos os 27 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.' },
   en: { all:'All', final:'Final', up:'Upgradable', ph:'Search item, component or stat… (e.g. evasion, sange)',
         count:(n,t)=>`${n} of ${t} items`, empty:'No items found.', recent:'Recent:', clear:'clear', remove:'Remove',
@@ -276,9 +285,11 @@ const tx = x => lang === 'en' && EN[x.n]
 
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const comp = c => {
-  if (typeof c === 'string') return `<div class="ri"><img src="${CDN(c)}"></div>`;
-  if (c.c) return `<div class="ri"><img src="${CDN(c.i)}"><div class="cost">${c.c}</div></div>`;
-  return `<div class="ri"><img src="${CDN(c.i)}"><div class="x2">×${c.n}</div></div>`;
+  const i = typeof c === 'string' ? c : c.i, tt = esc(cname(i));
+  const img = `<img src="${CDN(i)}" title="${tt}" alt="${tt}">`;
+  if (typeof c === 'string') return `<div class="ri">${img}</div>`;
+  if (c.c) return `<div class="ri">${img}<div class="cost">${c.c}</div></div>`;
+  return `<div class="ri">${img}<div class="x2">×${c.n}</div></div>`;
 };
 const stat = s => {
   const [a, b] = s.split('|');
@@ -291,12 +302,12 @@ const kind = k => k === 'Passiva' ? 'pass' : k === 'Aura' ? 'aura' : '';
 const card = x => { const L = tx(x), t = T(); return `
   <div class="card">
     <div class="top">
-      <img class="icon" src="${CDN(x.i)}">
+      <img class="icon" src="${CDN(x.i)}" alt="${esc(iname(x.n))}">
       <div class="title">
-        <div class="name">${esc(x.n)}</div>
+        <div class="name">${esc(iname(x.n))}${lang === 'pt' && UNOFFICIAL[x.n] ? '<sup title="Tradução não oficial">*</sup>' : ''}</div>${lang === 'pt' && iname(x.n) !== x.n ? `<div class="orig">${esc(x.n)}</div>` : ''}
         <div class="meta">
           <div class="gold">${x.g}</div>
-          ${x.up ? `<span class="tag up">${t.upTo} ${esc(x.t)}</span>` : ''}
+          ${x.up ? `<span class="tag up">${t.upTo} ${esc(iname(x.t))}</span>` : ''}
           ${x.routes.length > 1 ? `<span class="tag">${t.recipes(x.routes.length)}</span>` : ''}
         </div>
       </div>
@@ -310,7 +321,7 @@ const card = x => { const L = tx(x), t = T(); return `
 
 let filter = 'all';
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const hay = x => norm([x.n, x.t, ...x.s, ...x.a.flat(), ...(EN[x.n] ? [...EN[x.n].s, ...EN[x.n].a] : []), ...x.routes.flat().map(c => typeof c === 'string' ? c : c.i)].join(' ').replace(/_/g, ' '));
+const hay = x => norm([x.n, x.t, PT_NAME[x.n] || '', PT_NAME[x.t] || '', ...x.routes.flat().map(c => (ICON[typeof c === 'string' ? c : c.i] || []).join(' ')), ...x.s, ...x.a.flat(), ...(EN[x.n] ? [...EN[x.n].s, ...EN[x.n].a] : []), ...x.routes.flat().map(c => typeof c === 'string' ? c : c.i)].join(' ').replace(/_/g, ' '));
 function render() {
   const q = norm(document.getElementById('q').value.trim());
   const list = items.filter(x => (filter === 'all' || (filter === 'up') === !!x.up) && (!q || hay(x).includes(q)));
