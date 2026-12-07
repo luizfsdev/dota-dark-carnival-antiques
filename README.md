@@ -8,5 +8,6 @@ Site: https://luizfsdev.github.io/dota-dark-carnival-antiques/
 
 - Dados: [midwaymadness.org/antiques](https://midwaymadness.org/antiques) (atualizado 04/12/2026)
 - Nomes oficiais em PT-BR: datafeed do dota2.com (`/datafeed/itemlist?language=brazilian`). Itens marcados com * no site ainda não têm nome oficial em PT-BR e foram traduzidos à mão.
+- Receitas dos itens normais da loja (popup ao clicar num componente): `scripts/npc/items.txt` do jogo, via [SteamDatabase/GameTracking-Dota2](https://github.com/SteamDatabase/GameTracking-Dota2)
 
 Ícones e nomes © Valve Corporation. Site de fã, sem afiliação com a Valve.

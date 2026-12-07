@@ -91,6 +91,18 @@
   .recent .clear { background: none; border: 0; color: #8f7f8a; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
   .empty { color: #8f7f8a; padding: 40px 0; text-align: center; }
   footer a { color: #b9a98f; }
+  .route .ri.open { cursor: pointer; }
+  .pop { position: fixed; inset: 0; background: rgba(5,3,6,.72); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .pop[hidden] { display: none; }
+  .pop-box { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: linear-gradient(180deg, #2a1d26, #1c141b); border: 1px solid #b65a6c; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.7); padding-bottom: 14px; }
+  .pop-head { display: flex; gap: 14px; align-items: center; padding: 16px; background: linear-gradient(90deg, rgba(122,43,58,.45), transparent); }
+  .pop-head .title { flex: 1; }
+  .pop-close, .pop-back { background: none; border: 1px solid #5a4250; color: #d5c4ae; width: 34px; height: 34px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; flex: none; }
+  .pop-close:hover, .pop-back:hover { background: #7a2b3a; color: #fff; }
+  .pop h5 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #f3c97a; padding: 12px 16px 2px; }
+  .pop .recipe { padding: 4px 16px 4px; }
+  .pop .uses { padding: 4px 16px 4px; gap: 8px; }
+  .pop .basic { font-size: 14px; color: #c9b9a4; padding: 6px 0; }
   header .right { display: flex; align-items: center; gap: 16px; }
   .langs { display: flex; gap: 6px; }
   .flag { width: 40px; height: 28px; padding: 0; border-radius: 5px; border: 2px solid transparent; background: none; cursor: pointer; opacity: .45; transition: opacity .15s, border-color .15s; overflow: hidden; }
@@ -127,6 +139,7 @@
 <div class="recent" id="recent" hidden></div>
 <div class="grid" id="grid"></div>
 <footer id="footer"></footer>
+<div class="pop" id="pop" hidden><div class="pop-box" role="dialog" aria-modal="true"></div></div>
 <script>
 const CDN = n => n.startsWith('http') ? n : `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${n}.png`;
 const R = c => ({ i: 'recipe', c });           // pergaminho (receita) com custo
@@ -274,20 +287,28 @@ const EN = {
 // ---------- Item names [English, Portuguese] (official PT-BR from dota2.com datafeed) ----------
 const ICON = {"aether_lens": ["Aether Lens", "Lente do Éter"], "angels_demise": ["Khanda", "Khanda"], "ballista": ["Ballista", "Balista"], "boots": ["Boots of Speed", "Botas de Velocidade"], "bracer": ["Bracer", "Braçadeira"], "broadsword": ["Broadsword", "Espada Larga"], "broom_handle": ["Broom Handle", "Cabo de Vassoura"], "chasm_stone": ["Chasm Stone", "Pedra do Abismo"], "dagon_5": ["Dagon", "Dagon"], "demonicon": ["Book of the Dead", "Livro dos Mortos"], "desolator": ["Desolator", "Desoladora"], "dragon_lance": ["Dragon Lance", "Lança Dracônica"], "elven_tunic": ["Elven Tunic", "Túnica Élfica"], "enchanted_quiver": ["Enchanted Quiver", "Aljava Encantada"], "falcon_blade": ["Falcon Blade", "Lâmina do Falcão"], "fluffy_hat": ["Fluffy Hat", "Chapéu Fofinho"], "force_boots": ["Force Boots", "Botas de Força"], "force_staff": ["Force Staff", "Cajado de Força"], "giants_ring": ["Giant's Ring", "Anel do Gigante"], "glimmer_cape": ["Glimmer Cape", "Capa Cintilante"], "havoc_hammer": ["Havoc Hammer", "Martelo da Destruição"], "helm_of_iron_will": ["Helm of Iron Will", "Elmo da Vontade Férrea"], "hyperstone": ["Hyperstone", "Pedra do Ímpeto"], "kaya": ["Kaya", "Kaya"], "kaya_and_sange": ["Kaya and Sange", "Kaya e Sange"], "keen_optic": ["Keen Optic", "Visor Keen"], "lesser_crit": ["Crystalys", "Cristális"], "mage_slayer": ["Mage Slayer", "Assassina de Magos"], "mantle": ["Mantle of Intelligence", "Manto da Inteligência"], "mask_of_madness": ["Mask of Madness", "Máscara da Loucura"], "minotaur_horn": ["Minotaur Horn", "Chifre de Minotauro"], "mithril_hammer": ["Mithril Hammer", "Martelo de Mítrio"], "mystic_staff": ["Mystic Staff", "Cajado Místico"], "necronomicon_3": ["Necronomicon", "Necronomicon"], "null_talisman": ["Null Talisman", "Talismã Nulo"], "ogre_axe": ["Ogre Axe", "Machado do Ogro"], "paladin_sword": ["Paladin Sword", "Espada Paladina"], "penta_edged_sword": ["Penta-Edged Sword", "Espada Pentalaminada"], "pers": ["Perseverance", "Perseverança"], "phase_boots": ["Phase Boots", "Botas de Fase"], "phylactery": ["Phylactery", "Filactério"], "power_treads": ["Power Treads", "Coturnos do Poder"], "princes_knife": ["Prince's Knife", "Faca do Príncipe"], "quickening_charm": ["Quickening Charm", "Amuleto da Aceleração"], "reaver": ["Reaver", "Devastador"], "relic": ["Sacred Relic", "Relíquia Sagrada"], "ring_of_health": ["Ring of Health", "Anel de Vida"], "ring_of_protection": ["Ring of Protection", "Anel de Proteção"], "sange": ["Sange", "Sange"], "sange_and_yasha": ["Sange and Yasha", "Sange e Yasha"], "sobi_mask": ["Sage's Mask", "Máscara do Sábio"], "solar_crest": ["Solar Crest", "Brasão Solar"], "spell_prism": ["Spell Prism", "Prisma Enfeitiçado"], "spy_gadget": ["Telescope", "Telescópio"], "staff_of_wizardry": ["Staff of Wizardry", "Cajado da Feitiçaria"], "talisman_of_evasion": ["Talisman of Evasion", "Talismã de Evasão"], "timeless_relic": ["Timeless Relic", "Relíquia Atemporal"], "trickster_cloak": ["Trickster Cloak", "Capa do Trapaceiro"], "trident": ["Trident", "Tridente"], "ultimate_orb": ["Ultimate Orb", "Orbe Supremo"], "vambrace": ["Vambrace", "Avambraço"], "vampire_fangs": ["Vampire Fangs", "Presas Vampíricas"], "vanguard": ["Vanguard", "Vanguarda"], "wind_lace": ["Wind Lace", "Fita Eólica"], "wraith_band": ["Wraith Band", "Tiara Assombrada"], "yasha": ["Yasha", "Yasha"], "yasha_and_kaya": ["Yasha and Kaya", "Yasha e Kaya"], "fairys_trinket": ["Fairy's Trinket", "Pingente de Fada"], "recipe": ["Recipe", "Receita"], "slippers_of_the_abyss": ["Slippers of the Abyss", "Sapatilhas do Abismo"], "treads_of_ermacor": ["Treads of Ermacor", "Coturnos de Ermacor"], "wand_of_the_brine": ["Wand of the Brine", "Varinha da Maresia"], "watchers_gaze": ["Watcher's Gaze", "Olhar do Vigia"], "pelt_of_the_old_wolf": ["Pelt of the Old Wolf", "Pele do Velho Lobo"]};
 const UNOFFICIAL = {"Devil's Will": "Vontade do Diabo", "Slippers of the Abyss": "Sapatilhas do Abismo", "Treads of Ermacor": "Coturnos de Ermacor", "Wand of the Brine": "Varinha da Maresia", "Watcher's Gaze": "Olhar do Vigia", "Pelt of the Old Wolf": "Pele do Velho Lobo"};
+// Official Dota 2 recipes for regular shop items (from the game's items.txt) + names/costs of every sub-component
+const TREE = {"kaya_and_sange":[["kaya","sange"]],"sange":[["ogre_axe","belt_of_strength",{"i":"recipe","c":550}]],"kaya":[["staff_of_wizardry","robe",{"i":"recipe","c":550}]],"phylactery":[["pers","diadem",{"i":"recipe","c":200}]],"pers":[["ring_of_health","void_stone"]],"sange_and_yasha":[["sange","yasha"]],"yasha":[["blade_of_alacrity","boots_of_elves",{"i":"recipe","c":550}]],"solar_crest":[["pavise","chainmail","wind_lace",{"i":"recipe","c":600}]],"pavise":[["wizard_hat","fluffy_hat","ring_of_protection",{"i":"recipe","c":575}]],"wraith_band":[["circlet","slippers",{"i":"recipe","c":210}]],"dagon_5":[["dagon_4",{"i":"recipe","c":1100}]],"dagon_4":[["dagon_3",{"i":"recipe","c":1100}]],"dagon_3":[["dagon_2",{"i":"recipe","c":1100}]],"dagon_2":[["dagon",{"i":"recipe","c":1100}]],"dagon":[["point_booster","crown","wizard_hat",{"i":"recipe","c":1100}]],"falcon_blade":[["blades_of_attack","fluffy_hat","sobi_mask",{"i":"recipe","c":250}]],"aether_lens":[["energy_booster","void_stone",{"i":"recipe","c":600}]],"phase_boots":[["boots","chainmail","blades_of_attack"]],"yasha_and_kaya":[["yasha","kaya"]],"power_treads":[["boots","gloves","belt_of_strength"],["boots","gloves","robe"],["boots","gloves","boots_of_elves"]],"angels_demise":[["phylactery","soul_booster"]],"soul_booster":[["point_booster","vitality_booster","energy_booster"]],"mage_slayer":[["pers","cloak","blades_of_attack","orb_of_venom"]],"desolator":[["mithril_hammer","mithril_hammer","blight_stone"]],"glimmer_cape":[["shadow_amulet","shawl",{"i":"recipe","c":800}]],"null_talisman":[["circlet","mantle",{"i":"recipe","c":210}]],"lesser_crit":[["claymore","blades_of_attack",{"i":"recipe","c":200}]],"trident":[["kaya","sange","yasha",{"i":"recipe","c":1}],["kaya_and_sange","yasha",{"i":"recipe","c":1}],["sange_and_yasha","kaya",{"i":"recipe","c":1}],["yasha_and_kaya","sange",{"i":"recipe","c":1}]],"dragon_lance":[["blade_of_alacrity","belt_of_strength",{"i":"recipe","c":550}]],"mask_of_madness":[["lifesteal","quarterstaff"]],"force_staff":[["staff_of_wizardry","fluffy_hat",{"i":"recipe","c":950}]],"necronomicon_3":[["necronomicon_2",{"i":"recipe","c":1250}]],"necronomicon_2":[["necronomicon",{"i":"recipe","c":1250}]],"necronomicon":[["staff_of_wizardry","belt_of_strength",{"i":"recipe","c":1250}]],"bracer":[["circlet","gauntlets",{"i":"recipe","c":210}]],"vanguard":[["vitality_booster","ring_of_health"]]};
+const COST = {"staff_of_wizardry":1000,"bracer":505,"gauntlets":140,"havoc_hammer":0,"necronomicon":2700,"reaver":2800,"force_staff":2200,"relic":3400,"robe":450,"circlet":155,"ring_of_protection":175,"trident":6001,"lesser_crit":2000,"shadow_amulet":900,"sobi_mask":175,"null_talisman":505,"point_booster":1200,"dagon_2":4100,"ogre_axe":1000,"desolator":3500,"blades_of_attack":450,"demonicon":0,"timeless_relic":0,"blight_stone":300,"spy_gadget":0,"angels_demise":5600,"dagon_3":5200,"helm_of_iron_will":975,"chasm_stone":900,"yasha_and_kaya":4000,"giants_ring":0,"ring_of_health":700,"yasha":2000,"aether_lens":2100,"dagon_5":7400,"vampire_fangs":0,"solar_crest":2575,"energy_booster":800,"hyperstone":2000,"necronomicon_2":3950,"vanguard":1700,"pavise":1250,"shawl":450,"dagon":3000,"boots_of_elves":450,"lifesteal":900,"void_stone":700,"minotaur_horn":0,"necronomicon_3":5200,"wind_lace":225,"gloves":450,"mask_of_madness":1800,"dragon_lance":2000,"princes_knife":0,"enchanted_quiver":0,"spell_prism":0,"trickster_cloak":0,"kaya":2000,"keen_optic":0,"wizard_hat":250,"ballista":0,"penta_edged_sword":0,"glimmer_cape":2150,"blade_of_alacrity":1000,"orb_of_venom":350,"chainmail":500,"claymore":1350,"talisman_of_evasion":1300,"boots":500,"crown":450,"sange":2000,"mage_slayer":3100,"cloak":900,"ultimate_orb":2800,"elven_tunic":0,"mithril_hammer":1600,"quickening_charm":0,"vambrace":0,"power_treads":1400,"slippers":140,"phase_boots":1450,"dagon_4":6300,"pers":1400,"falcon_blade":1125,"paladin_sword":0,"mantle":140,"wraith_band":505,"quarterstaff":900,"soul_booster":3000,"diadem":1000,"fluffy_hat":250,"mystic_staff":2800,"sange_and_yasha":4000,"vitality_booster":1000,"phylactery":2600,"belt_of_strength":450,"kaya_and_sange":4000,"broom_handle":0,"broadsword":1000,"force_boots":0};
+Object.entries({"staff_of_wizardry":["Staff of Wizardry","Cajado da Feitiçaria"],"bracer":["Bracer","Braçadeira"],"gauntlets":["Gauntlets of Strength","Manoplas da Força"],"havoc_hammer":["Havoc Hammer","Martelo da Destruição"],"necronomicon":["Necronomicon","Necronomicon"],"reaver":["Reaver","Devastador"],"force_staff":["Force Staff","Cajado de Força"],"relic":["Sacred Relic","Relíquia Sagrada"],"robe":["Robe of the Magi","Túnica dos Magos"],"circlet":["Circlet","Tiara"],"ring_of_protection":["Ring of Protection","Anel de Proteção"],"trident":["Trident","Tridente"],"lesser_crit":["Crystalys","Cristális"],"shadow_amulet":["Shadow Amulet","Amuleto das Sombras"],"sobi_mask":["Sage's Mask","Máscara do Sábio"],"null_talisman":["Null Talisman","Talismã Nulo"],"point_booster":["Point Booster","Amplificador de Pontos"],"dagon_2":["Dagon","Dagon"],"ogre_axe":["Ogre Axe","Machado do Ogro"],"desolator":["Desolator","Desoladora"],"blades_of_attack":["Blades of Attack","Garras de Ataque"],"demonicon":["Book of the Dead","Livro dos Mortos"],"timeless_relic":["Timeless Relic","Relíquia Atemporal"],"blight_stone":["Orb of Blight","Orbe Enferrujado"],"spy_gadget":["Telescope","Telescópio"],"angels_demise":["Khanda","Khanda"],"dagon_3":["Dagon","Dagon"],"helm_of_iron_will":["Helm of Iron Will","Elmo da Vontade Férrea"],"chasm_stone":["Chasm Stone","Pedra do Abismo"],"yasha_and_kaya":["Yasha and Kaya","Yasha e Kaya"],"giants_ring":["Giant's Ring","Anel do Gigante"],"ring_of_health":["Ring of Health","Anel de Vida"],"yasha":["Yasha","Yasha"],"aether_lens":["Aether Lens","Lente do Éter"],"dagon_5":["Dagon","Dagon"],"vampire_fangs":["Vampire Fangs","Presas Vampíricas"],"solar_crest":["Solar Crest","Brasão Solar"],"energy_booster":["Energy Booster","Amplificador de Energia"],"hyperstone":["Hyperstone","Pedra do Ímpeto"],"necronomicon_2":["Necronomicon","Necronomicon"],"vanguard":["Vanguard","Vanguarda"],"pavise":["Pavise","Blindagem"],"shawl":["Shawl","Xale"],"dagon":["Dagon","Dagon"],"boots_of_elves":["Band of Elvenskin","Braçadeira Élfica"],"lifesteal":["Morbid Mask","Máscara Mórbida"],"void_stone":["Void Stone","Pedra do Vazio"],"minotaur_horn":["Minotaur Horn","Chifre de Minotauro"],"necronomicon_3":["Necronomicon","Necronomicon"],"wind_lace":["Wind Lace","Fita Eólica"],"gloves":["Gloves of Haste","Luvas de Ímpeto"],"mask_of_madness":["Mask of Madness","Máscara da Loucura"],"dragon_lance":["Dragon Lance","Lança Dracônica"],"princes_knife":["Prince's Knife","Faca do Príncipe"],"enchanted_quiver":["Enchanted Quiver","Aljava Encantada"],"spell_prism":["Spell Prism","Prisma Enfeitiçado"],"trickster_cloak":["Trickster Cloak","Capa do Trapaceiro"],"kaya":["Kaya","Kaya"],"keen_optic":["Keen Optic","Visor Keen"],"wizard_hat":["Wizard Hat","Chapéu do Feiticeiro"],"ballista":["Ballista","Balista"],"penta_edged_sword":["Penta-Edged Sword","Espada Pentalaminada"],"glimmer_cape":["Glimmer Cape","Capa Cintilante"],"blade_of_alacrity":["Blade of Alacrity","Lâmina da Alacridade"],"orb_of_venom":["Orb of Venom","Orbe Venenoso"],"chainmail":["Chainmail","Cota de Malha"],"claymore":["Claymore","Claymore"],"talisman_of_evasion":["Talisman of Evasion","Talismã de Evasão"],"boots":["Boots of Speed","Botas de Velocidade"],"crown":["Crown","Coroa"],"sange":["Sange","Sange"],"mage_slayer":["Mage Slayer","Assassina de Magos"],"cloak":["Cloak","Manto"],"ultimate_orb":["Ultimate Orb","Orbe Supremo"],"elven_tunic":["Elven Tunic","Túnica Élfica"],"mithril_hammer":["Mithril Hammer","Martelo de Mítrio"],"quickening_charm":["Quickening Charm","Amuleto da Aceleração"],"vambrace":["Vambrace","Avambraço"],"power_treads":["Power Treads","Coturnos do Poder"],"slippers":["Slippers of Agility","Sapatilhas da Agilidade"],"phase_boots":["Phase Boots","Botas de Fase"],"dagon_4":["Dagon","Dagon"],"pers":["Perseverance","Perseverança"],"falcon_blade":["Falcon Blade","Lâmina do Falcão"],"paladin_sword":["Paladin Sword","Espada Paladina"],"mantle":["Mantle of Intelligence","Manto da Inteligência"],"wraith_band":["Wraith Band","Tiara Assombrada"],"quarterstaff":["Quarterstaff","Bastão"],"soul_booster":["Soul Booster","Amplificador Espiritual"],"diadem":["Diadem","Diadema"],"fluffy_hat":["Fluffy Hat","Chapéu Fofinho"],"mystic_staff":["Mystic Staff","Cajado Místico"],"sange_and_yasha":["Sange and Yasha","Sange e Yasha"],"vitality_booster":["Vitality Booster","Amplificador de Vitalidade"],"phylactery":["Phylactery","Filactério"],"belt_of_strength":["Belt of Strength","Cinturão da Força"],"kaya_and_sange":["Kaya and Sange","Kaya e Sange"],"broom_handle":["Broom Handle","Cabo de Vassoura"],"broadsword":["Broadsword","Espada Larga"],"force_boots":["Force Boots","Botas de Força"]}).forEach(([k, v]) => { if (!ICON[k]) ICON[k] = v; });
 const PT_NAME = {}; Object.values(ICON).forEach(([e, p]) => PT_NAME[e] = p); Object.assign(PT_NAME, UNOFFICIAL);
 const iname = n => lang === 'pt' ? (PT_NAME[n] || n) : n;           // item name by English name
-const cname = i => ICON[i] ? ICON[i][lang === 'pt' ? 1 : 0] : '';    // component name by icon
+const cname = i => {                                                  // component name by icon
+  if (!ICON[i]) return '';
+  const lv = (i.match(/^(dagon|necronomicon)(?:_(\d))?$/) || [])[0] ? (i.match(/_(\d)$/) || [, '1'])[1] : null;
+  return ICON[i][lang === 'pt' ? 1 : 0] + (lv ? (lang === 'pt' ? ` (Nível ${lv})` : ` (Level ${lv})`) : '');
+};
 
 // ---------- Interface text ----------
 const UI = {
   pt: { all:'Todos', final:'Finais', up:'Melhoráveis', ph:'Buscar item, componente ou stat… (ex: evasão, sange)',
         count:(n,t)=>`${n} de ${t} itens`, empty:'Nenhum item encontrado.', recent:'Recentes:', clear:'limpar', remove:'Remover',
-        upTo:'Melhora para', recipes:n=>`${n} receitas`, or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
+        upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para ver a receita', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
         footer:'Nomes em português: oficiais da Valve (dota2.com); * = tradução não oficial, item ainda sem nome em PT-BR no jogo.<br>Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.',
         desc:'Todos os 27 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.' },
   en: { all:'All', final:'Final', up:'Upgradable', ph:'Search item, component or stat… (e.g. evasion, sange)',
         count:(n,t)=>`${n} of ${t} items`, empty:'No items found.', recent:'Recent:', clear:'clear', remove:'Remove',
-        upTo:'Upgrades to', recipes:n=>`${n} recipes`, or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
+        upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to see the recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
         footer:'Icons and names © Valve Corporation · Fan site, not affiliated with Valve.',
         desc:'All 27 Midway of Madness Antiques (Dota 2 Dark Carnival) with recipes, stats and abilities.' },
 };
@@ -304,10 +325,12 @@ const comp = c => {
   const i = typeof c === 'string' ? c : c.i, tt = esc(cname(i));
   const img = `<img src="${CDN(i)}" alt="${tt}">`;
   // data-tip = name shown in the hover tooltip
-  const tip = typeof c === 'string' ? tt : c.c ? `${tt} · ${c.c}` : `${c.n}× ${tt}`;
-  const ri = inner => `<div class="ri" tabindex="0" data-tip="${tip}">${img}${inner}</div>`;
+  const cc = c.c != null ? (typeof c.c === 'number' ? c.c.toLocaleString('en-US') : c.c) : null;
+  const tip = typeof c === 'string' ? tt : cc ? `${tt} · ${cc}` : `${c.n}× ${tt}`;
+  const open = i !== 'recipe';   // every real item opens the recipe popup
+  const ri = inner => `<div class="ri${open ? ' open' : ''}" tabindex="0" ${open ? `data-item="${i}" role="button"` : ''} data-tip="${tip}">${img}${inner}</div>`;
   if (typeof c === 'string') return ri('');
-  if (c.c) return ri(`<div class="cost">${c.c}</div>`);
+  if (cc) return ri(`<div class="cost">${cc}</div>`);
   return ri(`<div class="x2">×${c.n}</div>`);
 };
 const stat = s => {
@@ -337,6 +360,53 @@ const card = x => { const L = tx(x), t = T(); return `
     <ul class="stats">${L.s.map(stat).join('')}</ul>
     ${L.a.map(([n, k, d]) => `<div class="ab"><h4>${esc(n)} <em class="${kind(k)}">${t.kinds[k]}</em></h4><p>${esc(d)}</p></div>`).join('')}
   </div>`; };
+
+// ---------- Recipe popup ----------
+const ANTIQUE = {}; items.forEach(x => ANTIQUE[x.i] = x);
+const recipeOf = i => ANTIQUE[i] ? ANTIQUE[i].routes : TREE[i] || null;
+const nameOf = i => ANTIQUE[i] ? iname(ANTIQUE[i].n) : cname(i) || i;
+const enNameOf = i => ANTIQUE[i] ? ANTIQUE[i].n : (ICON[i] || [i])[0];
+const costOf = i => ANTIQUE[i] ? ANTIQUE[i].g : COST[i] ? COST[i].toLocaleString('en-US') : '';
+// antiques and shop items whose recipe uses this item
+const usedIn = i => {
+  const has = r => r.some(route => route.some(c => (typeof c === 'string' ? c : c.i) === i));
+  const a = items.filter(x => has(x.routes)).map(x => x.i);
+  const b = Object.keys(TREE).filter(k => !ANTIQUE[k] && has(TREE[k]));
+  return [...new Set([...b, ...a])];
+};
+let popStack = [];
+function showPop(i, push = true) {
+  if (push) popStack.push(i);
+  const t = T(), routes = recipeOf(i), uses = usedIn(i), pop = document.getElementById('pop');
+  const nm = nameOf(i), en = enNameOf(i), cost = costOf(i);
+  const body = routes
+    ? routes.map((r, k) => `${k ? `<div class="or">${t.or}</div>` : ''}<div class="route">${r.map(comp).join('<span class="plus">+</span>')}</div>`).join('')
+    : `<p class="basic">${cost && cost !== '0' ? t.basic : t.noRecipe}</p>`;
+  pop.querySelector('.pop-box').innerHTML = `
+    <div class="pop-head">
+      ${popStack.length > 1 ? `<button class="pop-back" title="${t.back}" aria-label="${t.back}">‹</button>` : ''}
+      <img class="icon" src="${CDN(ANTIQUE[i] ? ANTIQUE[i].i : i)}" alt="">
+      <div class="title"><div class="name">${esc(nm)}</div>${lang === 'pt' && nm !== en ? `<div class="orig">${esc(en)}</div>` : ''}
+        ${cost && cost !== '0' ? `<div class="meta"><div class="gold">${cost}</div><span class="count">${t.total}</span></div>` : ''}</div>
+      <button class="pop-close" title="${t.close}" aria-label="${t.close}">×</button>
+    </div>
+    <h5>${t.recipe}</h5><div class="recipe">${body}</div>
+    ${uses.length ? `<h5>${t.usedIn}</h5><div class="route uses">${uses.map(u => comp(u)).join('')}</div>` : ''}`;
+  pop.hidden = false;
+  pop.querySelector('.pop-close').focus({ preventScroll: true });
+}
+function closePop() { document.getElementById('pop').hidden = true; popStack = []; }
+document.addEventListener('click', e => {
+  const pop = document.getElementById('pop');
+  if (e.target === pop || e.target.closest('.pop-close')) return closePop();
+  if (e.target.closest('.pop-back')) { popStack.pop(); return showPop(popStack[popStack.length - 1], false); }
+  const ri = e.target.closest('.ri[data-item]');
+  if (ri) showPop(ri.dataset.item);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.getElementById('pop').hidden) closePop();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ri[data-item]')) { e.preventDefault(); showPop(e.target.dataset.item); }
+});
 
 let filter = 'all';
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -395,6 +465,7 @@ function applyLang() {
   document.getElementById('footer').innerHTML = t.footer;
   document.querySelectorAll('.flag').forEach(f => { f.classList.toggle('on', f.dataset.lang === lang); f.setAttribute('aria-pressed', f.dataset.lang === lang); });
   renderRecent(); render();
+  if (!document.getElementById('pop').hidden) showPop(popStack[popStack.length - 1], false);
 }
 document.querySelectorAll('.flag').forEach(f => f.onclick = () => {
   lang = f.dataset.lang;
