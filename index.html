@@ -134,6 +134,13 @@
     header h1 { font-size: 26px; }
   }
 </style>
+<!-- Vercel Web Analytics: only runs when the site is served by Vercel -->
+<script>
+  if (location.hostname.endsWith('vercel.app') || !location.hostname.endsWith('github.io') && location.hostname !== 'localhost') {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s);
+  }
+</script>
 </head>
 <body>
 <header>
