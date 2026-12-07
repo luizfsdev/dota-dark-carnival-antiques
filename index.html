@@ -103,6 +103,23 @@
   .pop .recipe { padding: 4px 16px 4px; }
   .pop .uses { padding: 4px 16px 4px; gap: 8px; }
   .pop .basic { font-size: 14px; color: #c9b9a4; padding: 6px 0; }
+  /* hover preview of a component's recipe (mouse only; touch uses the click popup) */
+  .hov { position: fixed; z-index: 200; pointer-events: none; background: #0d090c; border: 1px solid #f3c97a; border-radius: 8px;
+         box-shadow: 0 6px 20px rgba(0,0,0,.7); padding: 10px 12px; max-width: 340px; }
+  .hov[hidden] { display: none; }
+  .hov .hn { font-size: 14px; font-weight: 700; color: #fff; }
+  .hov .hm { display: flex; gap: 8px; align-items: center; margin-top: 2px; font-size: 13px; }
+  .hov .hm .gold { font-size: 14px; }
+  .hov .hm .gold::before { width: 11px; height: 11px; }
+  .hov .route { margin-top: 8px; gap: 4px; }
+  .hov .route img { width: 40px; height: 29px; }
+  .hov .route .cost { font-size: 10px; }
+  .hov .plus { font-size: 14px; }
+  .hov .or { margin-top: 4px; }
+  .hov .hint { font-size: 11px; color: #8f7f8a; margin-top: 8px; }
+  @media (hover: hover) {
+    .route .ri.open::after, .route .ri.open::before { display: none; }   /* preview card replaces the name tooltip */
+  }
   header .right { display: flex; align-items: center; gap: 16px; }
   .langs { display: flex; gap: 6px; }
   .flag { width: 40px; height: 28px; padding: 0; border-radius: 5px; border: 2px solid transparent; background: none; cursor: pointer; opacity: .45; transition: opacity .15s, border-color .15s; overflow: hidden; }
@@ -139,6 +156,7 @@
 <div class="recent" id="recent" hidden></div>
 <div class="grid" id="grid"></div>
 <footer id="footer"></footer>
+<div class="hov" id="hov" hidden></div>
 <div class="pop" id="pop" hidden><div class="pop-box" role="dialog" aria-modal="true"></div></div>
 <script>
 const CDN = n => n.startsWith('http') ? n : `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${n}.png`;
@@ -303,12 +321,12 @@ const cname = i => {                                                  // compone
 const UI = {
   pt: { all:'Todos', final:'Finais', up:'Melhoráveis', ph:'Buscar item, componente ou stat… (ex: evasão, sange)',
         count:(n,t)=>`${n} de ${t} itens`, empty:'Nenhum item encontrado.', recent:'Recentes:', clear:'limpar', remove:'Remover',
-        upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para ver a receita', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
+        upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para abrir', basicShort:'Item básico da loja', noRecipeShort:'Sem receita na loja', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
         footer:'Nomes em português: oficiais da Valve (dota2.com); * = tradução não oficial, item ainda sem nome em PT-BR no jogo.<br>Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.',
         desc:'Todos os 27 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.' },
   en: { all:'All', final:'Final', up:'Upgradable', ph:'Search item, component or stat… (e.g. evasion, sange)',
         count:(n,t)=>`${n} of ${t} items`, empty:'No items found.', recent:'Recent:', clear:'clear', remove:'Remove',
-        upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to see the recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
+        upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to open', basicShort:'Basic shop item', noRecipeShort:'No shop recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
         footer:'Icons and names © Valve Corporation · Fan site, not affiliated with Valve.',
         desc:'All 27 Midway of Madness Antiques (Dota 2 Dark Carnival) with recipes, stats and abilities.' },
 };
@@ -395,6 +413,39 @@ function showPop(i, push = true) {
   pop.hidden = false;
   pop.querySelector('.pop-close').focus({ preventScroll: true });
 }
+// ---------- Hover preview ----------
+const hov = document.getElementById('hov');
+let hovTimer, hovFor = null;
+const hoverOK = matchMedia('(hover: hover)').matches;
+function showHov(el) {
+  const i = el.dataset.item, t = T(), routes = recipeOf(i), cost = costOf(i), nm = nameOf(i);
+  const mini = c => { const k = typeof c === 'string' ? c : c.i; const cc = c.c != null ? (typeof c.c === 'number' ? c.c.toLocaleString('en-US') : c.c) : '';
+    return `<div class="ri"><img src="${CDN(k)}" alt="">${cc ? `<div class="cost">${cc}</div>` : c.n ? `<div class="x2">×${c.n}</div>` : ''}</div>`; };
+  hov.innerHTML = `<div class="hn">${esc(nm)}</div>
+    <div class="hm">${cost && cost !== '0' ? `<div class="gold">${cost}</div>` : ''}<span class="count">${routes ? '' : (cost && cost !== '0' ? t.basicShort : t.noRecipeShort)}</span></div>
+    ${routes ? routes.map((r, k) => `${k ? `<div class="or">${t.or}</div>` : ''}<div class="route">${r.map(mini).join('<span class="plus">+</span>')}</div>`).join('') : ''}
+    <div class="hint">${t.clickHint}</div>`;
+  hov.hidden = false;
+  // position above the icon, or below if there's no room; keep inside the window
+  const r = el.getBoundingClientRect(), h = hov.offsetHeight, w = hov.offsetWidth;
+  let top = r.top - h - 10; if (top < 8) top = r.bottom + 10;
+  let left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+  hov.style.top = top + 'px'; hov.style.left = left + 'px';
+}
+function hideHov() { clearTimeout(hovTimer); hovFor = null; hov.hidden = true; }
+if (hoverOK) {
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest('.ri[data-item]');
+    if (el === hovFor) return;
+    hideHov();
+    if (!el) return;
+    hovFor = el;
+    hovTimer = setTimeout(() => showHov(el), 120);
+  });
+  addEventListener('scroll', hideHov, true);
+  document.addEventListener('click', hideHov, true);
+}
+
 function closePop() { document.getElementById('pop').hidden = true; popStack = []; }
 document.addEventListener('click', e => {
   const pop = document.getElementById('pop');
