@@ -41,7 +41,23 @@
   .tag.up { background: #23324a; border-color: #3d5a85; color: #a9c7f0; }
   .recipe { padding: 0 16px 12px; }
   .route { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-  .route .ri { position: relative; }
+  .route .ri { position: relative; cursor: help; outline: none; }
+  .route .ri:hover img, .route .ri:focus img { box-shadow: 0 0 0 2px #f3c97a; }
+  .route .ri::after {
+    content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px);
+    white-space: nowrap; background: #0d090c; color: #fff; font-size: 13px; font-weight: 600; padding: 5px 10px;
+    border: 1px solid #f3c97a; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.6);
+    opacity: 0; pointer-events: none; transition: opacity .12s, transform .12s; z-index: 10;
+  }
+  .route .ri::before {
+    content: ""; position: absolute; left: 50%; bottom: calc(100% + 3px); transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: #f3c97a; opacity: 0; transition: opacity .12s; z-index: 10;
+  }
+  .route .ri:hover::after, .route .ri:focus::after { opacity: 1; transform: translate(-50%, 0); }
+  .route .ri:hover::before, .route .ri:focus::before { opacity: 1; }
+  /* first icon: anchor tooltip to the left so it isn't cut off by the card edge */
+  .route .ri:first-child::after { left: -4px; transform: translate(0, 4px); }
+  .route .ri:first-child:hover::after, .route .ri:first-child:focus::after { transform: translate(0, 0); }
   .route img { width: 52px; height: 38px; border-radius: 3px; border: 1px solid #000; box-shadow: 0 0 0 1px #4a3a2a; display: block; }
   .route .x2 { position: absolute; right: -4px; bottom: -6px; font-size: 12px; font-weight: 800; background: #7a2b3a; color: #fff; padding: 0 4px; border-radius: 6px; }
   .route .cost { position: absolute; left: 0; right: 0; bottom: -2px; text-align: center; font-size: 11px; font-weight: 700; color: #f3c64c; text-shadow: 0 0 3px #000, 0 0 3px #000; }
@@ -286,10 +302,13 @@ const tx = x => lang === 'en' && EN[x.n]
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const comp = c => {
   const i = typeof c === 'string' ? c : c.i, tt = esc(cname(i));
-  const img = `<img src="${CDN(i)}" title="${tt}" alt="${tt}">`;
-  if (typeof c === 'string') return `<div class="ri">${img}</div>`;
-  if (c.c) return `<div class="ri">${img}<div class="cost">${c.c}</div></div>`;
-  return `<div class="ri">${img}<div class="x2">×${c.n}</div></div>`;
+  const img = `<img src="${CDN(i)}" alt="${tt}">`;
+  // data-tip = name shown in the hover tooltip
+  const tip = typeof c === 'string' ? tt : c.c ? `${tt} · ${c.c}` : `${c.n}× ${tt}`;
+  const ri = inner => `<div class="ri" tabindex="0" data-tip="${tip}">${img}${inner}</div>`;
+  if (typeof c === 'string') return ri('');
+  if (c.c) return ri(`<div class="cost">${c.c}</div>`);
+  return ri(`<div class="x2">×${c.n}</div>`);
 };
 const stat = s => {
   const [a, b] = s.split('|');
@@ -340,7 +359,9 @@ const saveRecent = list => { try { localStorage.setItem(KEY, JSON.stringify(list
 function addRecent(term) {
   term = term.trim();
   if (term.length < 2) return;
-  saveRecent([term, ...loadRecent().filter(t => norm(t) !== norm(term))].slice(0, MAX));
+  // drop duplicates and partial versions of this term (e.g. "mach" when "machado" is saved)
+  const n = norm(term);
+  saveRecent([term, ...loadRecent().filter(t => norm(t) !== n && !n.startsWith(norm(t)))].slice(0, MAX));
 }
 function renderRecent() {
   const el = document.getElementById('recent'), list = loadRecent();
