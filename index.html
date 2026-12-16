@@ -105,6 +105,16 @@
   .hpic { width: 96px; height: 54px; border-radius: 4px; border: 1px solid #000; box-shadow: 0 0 0 1px #6d5a3c; object-fit: cover; flex: none; }
   .hbody { min-width: 0; }
   .hname { font-size: 17px; font-weight: 700; color: #fff; }
+  .hhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .svs { display: flex; gap: 4px; flex: none; }
+  .sv { position: relative; display: block; cursor: help; outline: none; }
+  .sv img { width: 34px; height: 34px; border-radius: 4px; border: 1px solid #000; box-shadow: 0 0 0 1px #f3c97a; display: block; }
+  .sv:hover img, .sv:focus img { box-shadow: 0 0 0 2px #fff; }
+  .sv.avoid img { filter: grayscale(1) brightness(.6); box-shadow: 0 0 0 1px #b65a6c; }
+  .sv.avoid::after { content: "✕"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ff6b81; font-size: 26px; font-weight: 800; text-shadow: 0 0 4px #000; }
+  .hov .sdesc { font-size: 13px; line-height: 1.45; color: #d8cbb8; margin-top: 6px; }
+  .hov .orig { margin-top: 0; }
+  .hov .no { color: #ff6b81; }
   .hsouv { font-size: 13px; color: #f3c64c; font-weight: 600; margin: 2px 0 5px; }
   .hsouv span { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: #a9c7f0; background: #23324a; border: 1px solid #3d5a85; border-radius: 8px; padding: 0 6px; margin-right: 3px; vertical-align: 1px; }
   .hbody p { font-size: 13.5px; line-height: 1.45; color: #d8cbb8; }
@@ -361,12 +371,12 @@ const cname = i => {                                                  // compone
 const UI = {
   pt: { all:'Todos', final:'Finais', up:'Melhoráveis', ph:'Buscar item, componente ou stat… (ex: evasão, sange)',
         count:(n,t)=>`${n} de ${t} itens`, empty:'Nenhum item encontrado.', recent:'Recentes:', clear:'limpar', remove:'Remover',
-        upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para abrir', tabItems:'Itens', tabHeroes:'Heróis', tipsTitle:'Dicas gerais', souvenir:'Lembrança', hph:'Buscar herói, lembrança ou item…', emptyHero:'Nenhum herói encontrado.', heroCount:(n,t)=>`${n} de ${t} heróis`, heroCredit:'Guia de heróis por <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Clique nos itens em dourado para ver a receita.', basicShort:'Item básico da loja', noRecipeShort:'Sem receita na loja', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
+        upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para abrir', tabItems:'Itens', tabHeroes:'Heróis', tipsTitle:'Dicas gerais', avoidHint:'Evite esta lembrança neste herói.', souvenir:'Lembrança', hph:'Buscar herói, lembrança ou item…', emptyHero:'Nenhum herói encontrado.', heroCount:(n,t)=>`${n} de ${t} heróis`, heroCredit:'Guia de heróis por <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Clique nos itens em dourado para ver a receita.', basicShort:'Item básico da loja', noRecipeShort:'Sem receita na loja', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
         footer:'Nomes em português: oficiais da Valve (dota2.com); * = tradução não oficial, item ainda sem nome em PT-BR no jogo.<br>Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.',
         desc:'Todos os 27 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.' },
   en: { all:'All', final:'Final', up:'Upgradable', ph:'Search item, component or stat… (e.g. evasion, sange)',
         count:(n,t)=>`${n} of ${t} items`, empty:'No items found.', recent:'Recent:', clear:'clear', remove:'Remove',
-        upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to open', tabItems:'Items', tabHeroes:'Heroes', tipsTitle:'General tips', souvenir:'Souvenir', hph:'Search hero, souvenir or item…', emptyHero:'No heroes found.', heroCount:(n,t)=>`${n} of ${t} heroes`, heroCredit:'Hero guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Click the gold item names to see their recipe.', basicShort:'Basic shop item', noRecipeShort:'No shop recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
+        upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to open', tabItems:'Items', tabHeroes:'Heroes', tipsTitle:'General tips', avoidHint:'Avoid this souvenir on this hero.', souvenir:'Souvenir', hph:'Search hero, souvenir or item…', emptyHero:'No heroes found.', heroCount:(n,t)=>`${n} of ${t} heroes`, heroCredit:'Hero guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Click the gold item names to see their recipe.', basicShort:'Basic shop item', noRecipeShort:'No shop recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
         footer:'Icons and names © Valve Corporation · Fan site, not affiliated with Valve.',
         desc:'All 27 Midway of Madness Antiques (Dota 2 Dark Carnival) with recipes, stats and abilities.' },
 };
@@ -472,15 +482,25 @@ function showHov(el) {
   let left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
   hov.style.top = top + 'px'; hov.style.left = left + 'px';
 }
+function showSouvHov(el) {
+  const k = el.dataset.souv, v = SOUV[k], t = T();
+  hov.innerHTML = `<div class="hn">${el.dataset.avoid ? '<span class="no">✕</span> ' : ''}${esc(v[lang === 'pt' ? 0 : 1])}</div>
+    ${lang === 'pt' ? `<div class="orig">${esc(v[1])}</div>` : ''}
+    <p class="sdesc">${esc(v[2])}</p>${el.dataset.avoid ? `<div class="hint">${t.avoidHint}</div>` : ''}`;
+  hov.hidden = false;
+  const r = el.getBoundingClientRect(), h = hov.offsetHeight, w = hov.offsetWidth;
+  let top = r.top - h - 10; if (top < 8) top = r.bottom + 10;
+  hov.style.top = top + 'px'; hov.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8) + 'px';
+}
 function hideHov() { clearTimeout(hovTimer); hovFor = null; hov.hidden = true; }
 if (hoverOK) {
   document.addEventListener('mouseover', e => {
-    const el = e.target.closest('.ri[data-item], .ilink[data-item]');
+    const el = e.target.closest('.ri[data-item], .ilink[data-item], .sv[data-souv]');
     if (el === hovFor) return;
     hideHov();
     if (!el) return;
     hovFor = el;
-    hovTimer = setTimeout(() => showHov(el), 120);
+    hovTimer = setTimeout(() => el.dataset.souv ? showSouvHov(el) : showHov(el), 120);
   });
   addEventListener('scroll', hideHov, true);
   document.addEventListener('click', hideHov, true);
@@ -494,6 +514,8 @@ document.addEventListener('click', e => {
   const ri = e.target.closest('.ri[data-item], .ilink[data-item]');
   if (ri) showPop(ri.dataset.item);
 });
+document.addEventListener('focusin', e => { const el = e.target.closest('.sv[data-souv]'); if (el) showSouvHov(el); });
+document.addEventListener('focusout', e => { if (e.target.closest('.sv[data-souv]')) hov.hidden = true; });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !document.getElementById('pop').hidden) closePop();
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ri[data-item], .ilink[data-item]')) { e.preventDefault(); showPop(e.target.dataset.item); }
@@ -632,9 +654,14 @@ const HEROES = [
  { h:"windrunner", n:"Windranger", s:["Flechetes Laminados","Bladed Fletchettes"],
    t:["Mantenha Corrida dos Ventos sempre ativa com menos recarga e mais duração. Fuja da roda sem [[cyclone]].","Keep Windrun always up with lower cooldown and longer duration. Dodge the wheel without [[cyclone]]."] },
 ];
+// Souvenir icons are stored in /souvenirs; [pt name, en name, effect in English]
+const SOUV = {"blastfire_wraith":["Espectro Ígneo","Blastfire Wraith","Spark Wraith becomes passive. Every 3 attacks, a Spark Wraith strikes the enemy nearest your target for 100% damage."],"double_bubble":["Bolha Dupla","Double Bubble","Magnetic Field has 2 charges. Its attack speed bonus stacks, and each field also grants +50 attack damage and +50 attack range (melee: 25% of the range)."],"nishai_totem":["Totem de Nishai","Nishai Totem","Casting an ability stuns enemies within 350 range for 1.1s and deals 90 damage. Enemies killed by your abilities are launched, dealing 100 + 50% of your Strength as magical damage and stunning enemies they pass through."],"raging_rotor":["Rotor Furioso","Raging Rotor","Counter Helix can be activated for 60 mana with no cooldown. Activating it 5 times within 2s makes Axe fly and auto-Counter Helix every 0.25s for 3s."],"frostburn_skull":["Crânio de Gelo Ardente","Frostburn Skull","Magical or pure damage applies a Frostbite stack for 4s: 10 base damage, 3% slow and 10% of your Intelligence as magical damage per second per stack."],"arctic_coat":["Casaco Ártico","Arctic Coat","Freezing Field can be learned at level 1 and gains +1 max level."],"chilling_cane":["Bengala Congelante","Chilling Cane","Once Arcane Aura is learned, gain a toggle: spells cost 20% more mana but deal 20% more damage."],"trample_claws":["Garras de Atropelamento","Trample Claws","Moving 350 units damages nearby enemies for 60% of your attack damage in a 300 area."],"explosive_boots":["Botas Explosivas","Explosive Boots","Plant a Proximity Mine every 1000 units walked. Mines arm after 1s and deal 200 magical damage within 300 units."],"sunward_armor":["Armadura Solar","Sunward Armor","When attacked, or taking over 100 spell damage, 17% chance to counter with a Starbreaker swipe. Luminosity's charged attack becomes a Starbreaker smash."],"solar_battery":["Bateria Solar","Solar Battery","Luminosity can be cast for 25 mana (15s cooldown): for 5s, +100 attack speed and every attack is a powered-up Luminosity attack."],"side_gunner":["Artilheiro Lateral","Side Gunner","Gain 1 Side Gunner that attacks enemies with your attack every 1.5s."],"hexbloom_orchid":["Orquídea do Feitiço","Hexbloom Orchid","Attacks on a unit with Poison Touch have a 25% chance to deal +100 physical damage, re-apply Poison Touch and Weave, and spread Poison Touch within 450 units."],"napalm_array":["Bateria de Napalm","Napalm Array","Flak Cannon's first shot leaves a fire trail for 4s, dealing 40% of Gyrocopter's attack damage every 0.5s."],"squirrel_scope":["Mira de Esquilo","Squirrel Scope","Sharpshooter can be learned at level 1 and gains +1 max level."],"gasters_focusing_lens":["Lente de Foco de Gaster","Gaster's Focusing Lens","Alacrity lasts longer and turns attacks into piercing fireballs that deal 100% attack damage and burn for 20% of Sun Strike's damage per second for 3s."],"wizards_staff":["Cajado do Mago","Wizard's Staff","Spirit Form can be learned at level 1 (+1 max level). While in it: phased movement and 10 + 15% of Intelligence as magical damage per second around you; casting spells boosts damage and radius by 50% for 6s."],"captains_wheel":["Timão do Capitão","Captain's Wheel","Ghostship can be learned at level 1 and gains +1 max level."],"aggrons_lucky_tibia":["Tíbia da Sorte","Aggron's Lucky Tibia","After an ability is cast, it has a 25% chance to be refreshed."],"bronze_legion_emblem":["Emblema da Legião","Bronze Legion Emblem","While enemies are within Overwhelming Odds' radius, every 3s a 25%-size Overwhelming Odds strikes a random enemy there."],"commanders_warhorn":["Trombeta de Guerra","Commander's Warhorn","Gladiators, Unite! can be learned at level 1 and gains +1 max level."],"dragon_wings":["Asas de Dragão","Dragon Wings","Dragon Slave gains cast range and drops a half-size Light Strike Array every 250 units. Alt-cast: Lina rides Dragon Slave, invulnerable until arrival."],"splintered_bolt":["Raio Estilhaçado","Splintered Bolt","Laguna Blade can be learned at level 1 and gains +1 max level."],"royal_escort_sash":["Faixa da Escolta Real","Royal Escort Sash","Bodyguard becomes an aura for allies within 400 of Marci, with a shared barrier at 175% value. Allies refill it by damaging Captains."],"legion_standard":["Estandarte da Legião","Legion Standard","While Bulwark is active, 4 invulnerable soldiers march with Mars, attacking enemies in front for Mars's attack + 75, knocking back 325 and slowing 30%."],"sunburst_quiver":["Aljava da Explosão Solar","Sunburst Quiver","Solar Flare can be learned at level 1 and gains +1 max level."],"deadeye_flintlocks":["Pistolas da Atiradora Infalível","Deadeye Flintlocks","When Gunslinger procs, hit targets fire off a Dead Shot with 50% of Dead Shot's damage."],"false_prophets_manuscripts":["Manuscritos do Falso Profeta","False Prophet's Manuscripts","After False Promise ends on a hero (or an ally dies and is revived), they gain 15% movement speed and 20% damage amp for the rest of the stage, stacking. Oracle gets 1.5x."],"spread_shooter":["Tiro Disperso","Spread Shooter","Lil' Shredder attacks also fire at 2 additional enemies."],"flak_bombs":["Bombas Antiaéreas","Flak Bombs","Enemies that die under Shrapnel explode, stunning within 325 units for 1s and dealing 50% of the Shrapnel damage they took."],"training_scope":["Lembrança da ult (Mira de Treino)","Ult souvenir (Training Scope)","Assassinate can be learned at level 1 (+1 max level) and pierces into a cone behind the target for 60% damage. Each Captain killed with it grants +3 agility, +30 Assassinate damage and faster cast."],"frenzied_whistle":["Apito Frenético","Frenzied Whistle","Charge of Darkness automatically recasts on the furthest valid enemy, up to 2 more times, each adding 25 movement speed."],"voodoo_staff":["Cajado de Vodu","Voodoo Staff","Casting your ultimate summons a Death Ward for 7s: 75 pure damage attacks that bounce up to 6 times."],"warped_saw":["Serra Distorcida","Warped Saw","Chakram can be learned at level 1 and gains +1 max level."],"nothl_spear":["Lança de Nothl","Nothl Spear","No more mana: abilities cost 1.5x their mana as health. Gain health regen equal to 4% of Strength. Attacks burn for 12 magical damage per second for 8s, stacking."],"serpent_locket":["Medalhão da Serpente","Serpent Locket","Attacks by allies under Snakekiss instantly deal 40% of the target's remaining Poison Sting damage (or apply it if missing)."],"dimensional_blade":["Lâmina Dimensional","Dimensional Blade","Astral Step can be learned at level 1 and gains +1 max level."],"kings_pincer":["Pinça do Rei","King's Pincer","Debuffing an enemy envenoms it for 6s. Envenomed enemies explode on death for 50 + 20% of your combined attributes as magical damage within 400 units."],"bladed_fletchettes":["Flechetes Laminados","Bladed Fletchettes","Windrun becomes a global aura for allied heroes. Evading an attack fires an arrow back for 70% attack damage with attack modifiers."]};
+const HERO_SOUV = {"arc_warden":["blastfire_wraith","double_bubble"],"axe":["nishai_totem","raging_rotor"],"bex":["frostburn_skull"],"crystal_maiden":["arctic_coat","chilling_cane"],"dark_seer":["trample_claws","explosive_boots"],"dawnbreaker":["sunward_armor","solar_battery"],"dazzle":["side_gunner","hexbloom_orchid"],"gyrocopter":["napalm_array"],"invoker":["gasters_focusing_lens"],"keeper_of_the_light":["wizards_staff"],"kez":["side_gunner"],"kunkka":["captains_wheel","aggrons_lucky_tibia"],"legion_commander":["bronze_legion_emblem","commanders_warhorn"],"lina":["dragon_wings","splintered_bolt"],"marci":["royal_escort_sash"],"mars":["legion_standard"],"mirana":["sunburst_quiver"],"muerta":["deadeye_flintlocks"],"oracle":["false_prophets_manuscripts"],"snapfire":["spread_shooter"],"sniper":["flak_bombs","training_scope"],"spirit_breaker":["frenzied_whistle"],"techies":["voodoo_staff"],"shredder":["nishai_totem","warped_saw"],"troll_warlord":["nothl_spear"],"venomancer":["serpent_locket"],"void_spirit":["dimensional_blade","kings_pincer"],"windrunner":["bladed_fletchettes"]};
+const HERO_AVOID = {"hoodwink":["squirrel_scope"]};
 const HERO_CDN = h => `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${h}.png`;
 // turns [[key]] into a clickable item name (opens the recipe popup)
 const linkItems = txt => esc(txt).replace(/\[\[([a-z_0-9]+)\]\]/g, (_, k) => `<span class="ilink" role="button" tabindex="0" data-item="${k}">${esc(nameOf(k))}</span>`);
+const souvIcon = (k, avoid) => `<span class="sv${avoid ? ' avoid' : ''}" tabindex="0" data-souv="${k}"${avoid ? ' data-avoid="1"' : ''}><img src="souvenirs/${k}.png" alt="${esc(SOUV[k][lang === 'pt' ? 0 : 1])}"></span>`;
 function renderHeroes() {
   const L = lang === 'pt' ? 0 : 1, t = T();
   const q = norm(document.getElementById('hq').value.trim());
@@ -644,7 +671,7 @@ function renderHeroes() {
     <div class="hcard">
       <img class="hpic" src="${HERO_CDN(x.h)}" alt="" loading="lazy">
       <div class="hbody">
-        <div class="hname">${esc(x.n)}</div>
+        <div class="hhead"><div class="hname">${esc(x.n)}</div><div class="svs">${(HERO_SOUV[x.h] || []).map(k => souvIcon(k)).join('')}${(HERO_AVOID[x.h] || []).map(k => souvIcon(k, true)).join('')}</div></div>
         <div class="hsouv"><span>${t.souvenir}</span> ${esc(x.s[L])}</div>
         <p>${linkItems(x.t[L])}</p>
       </div>
