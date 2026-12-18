@@ -122,7 +122,20 @@
   .ilink:hover, .ilink:focus { color: #fff; border-bottom-color: #fff; outline: none; }
   .hcredit { margin-top: 18px; font-size: 13px; color: #8f7f8a; text-align: center; }
   .hcredit a { color: #b9a98f; }
-  @media (max-width: 900px) { .tips ul { columns: 1; } }
+  .ess { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin-bottom: 18px; }
+  .ess th { width: 170px; background: #3a2733; color: #f3c97a; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; padding: 10px 12px; border-radius: 8px 0 0 8px; text-align: center; }
+  .ess td { background: #251a22; color: #d8cbb8; font-size: 14px; line-height: 1.5; padding: 10px 14px; border-radius: 0 8px 8px 0; }
+  .dgroup { margin-bottom: 22px; }
+  .dgroup h3 { color: #f3c97a; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .drows { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 10px; }
+  .drow { display: flex; gap: 12px; align-items: center; background: linear-gradient(180deg, #2a1d26, #1c141b); border: 1px solid #4b3340; border-radius: 10px; padding: 10px 12px; }
+  .drow .hpic { cursor: pointer; }
+  .drow .dtxt { flex: 1; min-width: 0; }
+  .drow .dhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .drow .hname { cursor: pointer; }
+  .drow .hname:hover { color: #f3c97a; }
+  .drow p { font-size: 14px; line-height: 1.45; color: #d8cbb8; }
+  @media (max-width: 900px) { .tips ul { columns: 1; } .drows { grid-template-columns: 1fr; } .ess th { width: 100px; font-size: 12px; } }
   .pop { position: fixed; inset: 0; background: rgba(5,3,6,.72); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
   .pop[hidden] { display: none; }
   .pop-box { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: linear-gradient(180deg, #2a1d26, #1c141b); border: 1px solid #b65a6c; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.7); padding-bottom: 14px; }
@@ -187,6 +200,7 @@
 <nav class="tabs" role="tablist">
   <button role="tab" data-tab="items" id="tab-btn-items"></button>
   <button role="tab" data-tab="heroes" id="tab-btn-heroes"></button>
+  <button role="tab" data-tab="tips" id="tab-btn-tips"></button>
 </nav>
 <section id="tab-items">
 <div class="bar">
@@ -204,6 +218,10 @@
   <div class="bar"><input id="hq" type="search"><span class="count" id="hcount"></span></div>
   <div class="hgrid" id="hgrid"></div>
   <div class="hcredit" id="hcredit"></div>
+</section>
+<section id="tab-tips" hidden>
+  <div id="dicas"></div>
+  <div class="hcredit" id="dcredit"></div>
 </section>
 <footer id="footer"></footer>
 <div class="hov" id="hov" hidden></div>
@@ -397,12 +415,12 @@ const cname = i => {                                                  // compone
 const UI = {
   pt: { all:'Todos', final:'Finais', up:'Melhoráveis', ph:'Buscar item, componente ou stat… (ex: evasão, sange)',
         count:(n,t)=>`${n} de ${t} itens`, empty:'Nenhum item encontrado.', recent:'Recentes:', clear:'limpar', remove:'Remover',
-        upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para abrir', tabItems:'Itens', tabHeroes:'Heróis', tipsTitle:'Dicas gerais', avoidHint:'Evite esta lembrança neste herói.', souvenir:'Lembrança', hph:'Buscar herói, lembrança ou item…', emptyHero:'Nenhum herói encontrado.', heroCount:(n,t)=>`${n} de ${t} heróis`, heroCredit:'Guia de heróis por <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Clique nos itens em dourado para ver a receita.', basicShort:'Item básico da loja', noRecipeShort:'Sem receita na loja', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
+        upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para abrir', tabItems:'Itens', tabHeroes:'Heróis', tabTips:'Dicas', essTitle:'Dicas essenciais', avoidWord:'Evite', heroOpen:'Ver no guia de heróis', tipsCredit:'Dicas do guia de <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> (r/DotA2), organizadas pela <a href="https://www.instagram.com/p/DhFciKBBYoe/">Dota 2 Brasil</a>. Clique num herói para ver a build completa.', tipsTitle:'Dicas gerais', avoidHint:'Evite esta lembrança neste herói.', souvenir:'Lembrança', hph:'Buscar herói, lembrança ou item…', emptyHero:'Nenhum herói encontrado.', heroCount:(n,t)=>`${n} de ${t} heróis`, heroCredit:'Guia de heróis por <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Clique nos itens em dourado para ver a receita.', basicShort:'Item básico da loja', noRecipeShort:'Sem receita na loja', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
         footer:'Nomes em português: oficiais da Valve (dota2.com); * = tradução não oficial, item ainda sem nome em PT-BR no jogo.<br>Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.',
         desc:'Todos os 31 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.' },
   en: { all:'All', final:'Final', up:'Upgradable', ph:'Search item, component or stat… (e.g. evasion, sange)',
         count:(n,t)=>`${n} of ${t} items`, empty:'No items found.', recent:'Recent:', clear:'clear', remove:'Remove',
-        upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to open', tabItems:'Items', tabHeroes:'Heroes', tipsTitle:'General tips', avoidHint:'Avoid this souvenir on this hero.', souvenir:'Souvenir', hph:'Search hero, souvenir or item…', emptyHero:'No heroes found.', heroCount:(n,t)=>`${n} of ${t} heroes`, heroCredit:'Hero guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Click the gold item names to see their recipe.', basicShort:'Basic shop item', noRecipeShort:'No shop recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
+        upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to open', tabItems:'Items', tabHeroes:'Heroes', tabTips:'Tips', essTitle:'Essential tips', avoidWord:'Avoid', heroOpen:'Open in the hero guide', tipsCredit:'Tips from the guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> (r/DotA2), as organized by <a href="https://www.instagram.com/p/DhFciKBBYoe/">Dota 2 Brasil</a>. Click a hero to see the full build.', tipsTitle:'General tips', avoidHint:'Avoid this souvenir on this hero.', souvenir:'Souvenir', hph:'Search hero, souvenir or item…', emptyHero:'No heroes found.', heroCount:(n,t)=>`${n} of ${t} heroes`, heroCredit:'Hero guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Click the gold item names to see their recipe.', basicShort:'Basic shop item', noRecipeShort:'No shop recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
         footer:'Icons and names © Valve Corporation · Fan site, not affiliated with Valve.',
         desc:'All 31 Midway of Madness Antiques (Dota 2 Dark Carnival) with recipes, stats and abilities.' },
 };
@@ -705,12 +723,92 @@ function renderHeroes() {
   document.getElementById('hcredit').innerHTML = t.heroCredit;
 }
 
-// ---------- Tabs (Items / Heroes), remembered in the URL hash ----------
+// ---------- Tips tab (u/Dreipperpants guide, grouped by role as in the Dota 2 Brasil post) ----------
+// ess: [role pt, role en, tip pt, tip en]; groups: title [pt, en] + rows [hero key, tip pt, tip en]
+const DICAS = {
+  ess: [
+    ["Todos os heróis","All heroes","Pegue [[wind_waker]] com 2 cargas e sempre mantenha uma vida extra.","Get [[wind_waker]] with 2 charges and always keep a spare life."],
+    ["DPS","DPS","Acumule augments de Atributo e Bônus Passivo em [[greater_crit]]. Pegue roubo de vida.","Stack Attribute and Passive Bonus augments on [[greater_crit]]. Get lifesteal."],
+    ["Suportes","Supports","Maximize as melhorias e os descontos da loja.","Max out shop upgrades and discounts."],
+    ["Tanques","Tanks","Compre vidas extras e proteja seu DPS.","Buy extra lives and protect your DPS."],
+    ["Pugna","Pugna","Interrompa-o durante o Life Drain em vez de recuar.","Interrupt him during Life Drain instead of backing off."],
+    ["Cogliacci","Cogliacci","Recue para a entrada antes do ataque da roda. Guarde uma carga do ciclone para o caixão. Ataque durante a escuridão enquanto o roubo de vida estiver ativo.","Fall back to the entrance before the wheel attack. Save a cyclone charge for the coffin. Attack during the darkness while lifesteal is active."],
+  ],
+  groups: [
+    { t:["Carries físicos","Physical carries"], r:[
+      ["muerta","Priorize Q e E. Acumule dano de ataque e velocidade de ataque.","Prioritize Q and E. Stack attack damage and attack speed."],
+      ["gyrocopter","Acumule dano e roubo de vida. Ataque durante a escuridão.","Stack damage and lifesteal. Attack during the darkness."],
+      ["sniper","Acumule redução de recarga da ult e alcance de ataque. Evite penalidades de movimento.","Stack ultimate cooldown reduction and attack range. Avoid movement penalties."],
+      ["windrunner","Acumule redução de recarga e duração do Windrun. Reduza a penalidade de dano do Focus Fire.","Stack Windrun cooldown reduction and duration. Reduce Focus Fire's damage penalty."],
+      ["snapfire","Acumule ataques do Lil' Shredder e redução de recarga para mantê-lo sempre ativo.","Stack Lil' Shredder attacks and cooldown reduction for permanent uptime."],
+    ]},
+    { t:["Conjuradores","Casters"], r:[
+      ["lina","Acumule alcance de conjuração e use o Dragon Slave sem parar da entrada.","Stack cast range and spam Dragon Slave from the entrance."],
+      ["crystal_maiden","Acumule raio e dano da ult. Conjure depois de desviar do caixão.","Stack ultimate radius and damage. Cast after dodging the coffin."],
+      ["kunkka","Faça [[ultimate_scepter]] o quanto antes. Acumule raio, duração, dano e redução de recarga do Torrent.","Get [[ultimate_scepter]] as soon as possible. Stack Torrent radius, duration, damage and cooldown reduction."],
+      ["bex","Acumule redução de recarga do Q. Use R + E para destruir caixões e sobreviver ao escuro.","Stack Q cooldown reduction. Use R + E to break coffins and survive the darkness."],
+      ["techies","Use Proximity Mines sem parar. Guarde uma carga para ativar o Cajado de Vodu.","Spam Proximity Mines. Save a charge to trigger the Voodoo Staff."],
+    ]},
+    { t:["Linha de frente","Frontline builds"], r:[
+      ["axe","Limpe as ondas com o Totem e se sustente com o Counter Helix.","Clear waves with the Totem and sustain through Counter Helix."],
+      ["shredder","Acumule raio, dano e roubo de vida mágico do Chakram. Mantenha o Chakram em cima do chefe.","Stack Chakram radius, damage and magic lifesteal. Keep the Chakram on the boss."],
+      ["dawnbreaker","Acumule vida e dano. Ative a Bateria Solar antes de enfrentar capitães.","Stack health and damage. Activate Solar Battery before fighting captains."],
+      ["mars","Mantenha o Bulwark sempre ativo. Acumule duração e redução de recarga da Arena.","Keep Bulwark up. Stack Arena duration and cooldown reduction."],
+      ["marci","Segure a linha de frente com Sidekick e roubo de vida. Use a habilidade do entregador para limpar ondas.","Hold the frontline with Sidekick and lifesteal. Use the courier ability to clear waves."],
+    ]},
+    { t:["Suportes","Support builds"], r:[
+      ["oracle","Proteja seu carry durante o ataque da roda para ele continuar atacando.","Protect your carry during the wheel attack so they keep attacking."],
+      ["keeper_of_the_light","Acumule redução de recarga do Chakra Magic. Proteja seu carry durante os ataques da roda.","Stack Chakra Magic cooldown reduction. Protect your carry during the wheel attacks."],
+      ["largo","Mantenha as músicas de cura e limpe ondas com Q e W.","Keep the healing songs going and clear waves with Q and W."],
+      ["venomancer","Use o W sem parar no seu carry mais forte. Acerte o chefe com o herói e com a ward.","Spam W on your strongest carry. Hit the boss with both the hero and the ward."],
+      ["mirana","Use [[ultimate_scepter]] nas primeiras ondas e venda antes do chefe final. Mantenha a ult ativa o máximo possível.","Use [[ultimate_scepter]] in the early waves and sell it before the final boss. Maximize ultimate uptime."],
+    ]},
+    { t:["Mobilidade e limpeza de ondas","Mobility and wave clear"], r:[
+      ["dark_seer","Use o Surge sem parar, corra pelas ondas e monte auras para o time.","Spam Surge, run through the waves and build auras for the team."],
+      ["void_spirit","Acerte cada onda uma vez e siga em frente. Guarde o Astral Step para escapar da roda.","Hit each wave once and move on. Save Astral Step to escape the wheel."],
+      ["spirit_breaker","Faça [[ultimate_scepter]] cedo para limpar ondas. Use a ult quando Cogliacci invocar lacaios.","Get [[ultimate_scepter]] early to clear waves. Use the ultimate when Cogliacci summons minions."],
+      ["hoodwink","Combine lembranças que se complementam. Nunca crie árvores durante a escuridão.","Combine complementary souvenirs. Never create trees during the darkness."],
+      ["kez","Use o Q do Sai, troque para a Katana e ataque. Substitua a [[bfury]] antes do chefe final.","Use the Sai's Q, swap to the Katana and attack. Replace [[bfury]] before the final boss."],
+    ]},
+    { t:["Escalonamento e builds híbridas","Scaling and hybrid builds"], r:[
+      ["legion_commander","Acumule dano do Duel, redução de recarga e augments do Moment of Courage.","Stack Duel damage, cooldown reduction and Moment of Courage augments."],
+      ["troll_warlord","Acumule redução de recarga dos Whirling Axes para dano contínuo e sustentação. Pegue roubo de vida mágico.","Stack Whirling Axes cooldown reduction for constant damage and sustain. Get magic lifesteal."],
+      ["dazzle","Acumule dano de ataque e redução de recarga do Poison Touch. Renove o veneno com ataques.","Stack attack damage and Poison Touch cooldown reduction. Refresh the poison with attacks."],
+      ["invoker","Mantenha o Alacrity no seu carry ou acumule redução de recarga para usar o Sun Strike sem parar.","Keep Alacrity on your carry, or stack cooldown reduction to spam Sun Strike."],
+      ["arc_warden","Acumule velocidade de ataque e augments do Spark Wraith. Use seu clone para tankar e kitar.","Stack attack speed and Spark Wraith augments. Use your clone to tank and kite."],
+      ["ursa","Acumule augments do Fury Swipes e pegue roubo de vida. Priorize sustentação cedo e conte com o DPS do time no fim.","Stack Fury Swipes augments and get lifesteal. Prioritize early sustain and rely on team DPS late."],
+    ]},
+  ],
+};
+function renderDicas() {
+  const L = lang === 'pt' ? 0 : 1, t = T();
+  const heroName = h => (HEROES.find(x => x.h === h) || { n: h }).n;
+  const svs = h => (HERO_SOUV[h] || []).map(k => souvIcon(k)).join('') + (HERO_AVOID[h] || []).map(k => souvIcon(k, true)).join('');
+  document.getElementById('dicas').innerHTML =
+    `<div class="dgroup"><h3>${t.essTitle}</h3><table class="ess"><tbody>${DICAS.ess.map(r => `<tr><th>${esc(r[L])}</th><td>${linkItems(r[2 + L])}</td></tr>`).join('')}</tbody></table></div>` +
+    DICAS.groups.map(g => `<div class="dgroup"><h3>${esc(g.t[L])}</h3><div class="drows">${g.r.map(([h, pt, en]) => `
+      <div class="drow">
+        <img class="hpic" src="${HERO_CDN(h)}" alt="" loading="lazy" data-hero="${esc(heroName(h))}" title="${t.heroOpen}">
+        <div class="dtxt">
+          <div class="dhead"><div class="hname" data-hero="${esc(heroName(h))}" title="${t.heroOpen}">${esc(heroName(h))}</div><div class="svs">${svs(h)}</div></div>
+          <p>${HERO_AVOID[h] ? `${t.avoidWord} ${esc(HERO_AVOID[h].map(k => SOUV[k][L]).join(', '))}. ` : ''}${linkItems(L ? en : pt)}</p>
+        </div>
+      </div>`).join('')}</div></div>`).join('');
+  document.getElementById('dcredit').innerHTML = t.tipsCredit;
+}
+// clicking a hero in the Tips tab opens it in the Heroes tab
+document.getElementById('dicas').addEventListener('click', e => {
+  const el = e.target.closest('[data-hero]');
+  if (!el) return;
+  document.getElementById('hq').value = el.dataset.hero;
+  renderHeroes(); updHeroCount(); setTab('heroes'); window.scrollTo(0, 0);
+});
+
+// ---------- Tabs (Items / Heroes / Tips), remembered in the URL hash ----------
 function setTab(tab) {
-  document.getElementById('tab-items').hidden = tab !== 'items';
-  document.getElementById('tab-heroes').hidden = tab !== 'heroes';
+  ['items', 'heroes', 'tips'].forEach(k => document.getElementById('tab-' + k).hidden = tab !== k);
   document.querySelectorAll('.tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
-  const h = tab === 'heroes' ? '#herois' : '';
+  const h = { heroes: '#herois', tips: '#dicas' }[tab] || '';
   if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search);
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
@@ -728,8 +826,9 @@ function applyLang() {
   renderRecent(); render();
   document.getElementById('tab-btn-items').textContent = t.tabItems;
   document.getElementById('tab-btn-heroes').textContent = t.tabHeroes;
+  document.getElementById('tab-btn-tips').textContent = t.tabTips;
   document.getElementById('hq').placeholder = t.hph;
-  renderHeroes(); updHeroCount();
+  renderHeroes(); updHeroCount(); renderDicas();
   if (!document.getElementById('pop').hidden) showPop(popStack[popStack.length - 1], false);
 }
 document.querySelectorAll('.flag').forEach(f => f.onclick = () => {
@@ -738,7 +837,7 @@ document.querySelectorAll('.flag').forEach(f => f.onclick = () => {
   applyLang();
 });
 applyLang();
-setTab(/^#(herois|heroes)$/.test(location.hash) ? 'heroes' : 'items');
+setTab(/^#(herois|heroes)$/.test(location.hash) ? 'heroes' : /^#(dicas|tips)$/.test(location.hash) ? 'tips' : 'items');
 </script>
 </body>
 </html>
