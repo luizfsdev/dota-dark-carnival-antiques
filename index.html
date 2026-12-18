@@ -207,6 +207,13 @@
   .bar { background: rgba(0,0,0,.45); border: 1px solid var(--line); padding: 18px 20px; gap: 0; border-radius: 2px; }
   .bar button { border-radius: 0; border: 0; border-top: 2px solid transparent; background: #222; color: #828282; font-weight: 700; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; padding: 13px 22px; }
   .bar button:hover { color: #d0d0d0; }
+  .top { position: relative; }
+  .favbtn { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: #777; font-size: 24px; line-height: 1; cursor: pointer; padding: 2px; transition: color .15s, transform .15s; }
+  .favbtn:hover { color: #f3c64c; transform: scale(1.15); }
+  .favbtn.on { color: #f3c64c; text-shadow: 0 0 10px rgba(243,198,76,.5); }
+  .card.faved { border-color: rgba(243,198,76,.45); }
+  .title { padding-right: 30px; }
+  .bar button[data-f="fav"][data-n]:not([data-n=""])::after { content: attr(data-n); margin-left: 8px; background: #f3c64c; color: #000; font-size: 11px; letter-spacing: 0; padding: 1px 6px; }
   .bar button.on { background: #313131; color: #fff; border-top-color: #646566; border-color: #646566; }
   .bar input { border-radius: 0; border: 1px solid transparent; background: #25282a; color: #fff; padding: 12px 16px; font-size: 15px; margin-left: 16px; }
   #tab-heroes .bar input { margin-left: 0; }
@@ -314,6 +321,7 @@
   <button data-f="all" class="on">Todos</button>
   <button data-f="final">Finais</button>
   <button data-f="up">Melhoráveis</button>
+  <button data-f="fav">★ Favoritos</button>
   <input id="q" type="search" placeholder="Buscar item, componente ou stat… (ex: evasão, sange)">
   <span class="count" id="count"></span>
 </div>
@@ -520,12 +528,12 @@ const cname = i => {                                                  // compone
 
 // ---------- Interface text ----------
 const UI = {
-  pt: { all:'Todos', final:'Finais', up:'Melhoráveis', ph:'Buscar item, componente ou stat… (ex: evasão, sange)',
+  pt: { all:'Todos', final:'Finais', up:'Melhoráveis', fav:'★ Favoritos', favAdd:'Favoritar', favDel:'Remover dos favoritos', noFav:'Nenhum favorito ainda. Clique na ☆ de um item para favoritar.', ph:'Buscar item, componente ou stat… (ex: evasão, sange)',
         count:(n,t)=>`${n} de ${t} itens`, empty:'Nenhum item encontrado.', recent:'Recentes:', clear:'limpar', remove:'Remover',
         upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para abrir', tabItems:'Itens', tabHeroes:'Heróis', tabTips:'Dicas', hero:{ items:['Antiques','Os 31 itens Antique do Midway of Madness, com receitas, stats e habilidades. Passe o mouse ou clique num componente para ver a receita.'], heroes:['Heróis','Lembranças e builds recomendadas para cada herói no Midway of Madness.'], tips:['Dicas','Dicas essenciais do guia, organizadas por função: carries, conjuradores, linha de frente, suportes e mais.'] }, essTitle:'Dicas essenciais', avoidWord:'Evite', heroOpen:'Ver no guia de heróis', tipsCredit:'Dicas do guia de <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> (r/DotA2), organizadas pela <a href="https://www.instagram.com/p/DhFciKBBYoe/">Dota 2 Brasil</a>. Clique num herói para ver a build completa.', tipsTitle:'Dicas gerais', avoidHint:'Evite esta lembrança neste herói.', souvenir:'Lembrança', hph:'Buscar herói, lembrança ou item…', emptyHero:'Nenhum herói encontrado.', heroCount:(n,t)=>`${n} de ${t} heróis`, heroCredit:'Guia de heróis por <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Clique nos itens em dourado para ver a receita.', basicShort:'Item básico da loja', noRecipeShort:'Sem receita na loja', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
         footer:'Nomes em português: oficiais da Valve (dota2.com); * = tradução não oficial, item ainda sem nome em PT-BR no jogo.<br>Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.',
         desc:'Todos os 31 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.' },
-  en: { all:'All', final:'Final', up:'Upgradable', ph:'Search item, component or stat… (e.g. evasion, sange)',
+  en: { all:'All', final:'Final', up:'Upgradable', fav:'★ Favorites', favAdd:'Add to favorites', favDel:'Remove from favorites', noFav:'No favorites yet. Click an item\'s ☆ to add it.', ph:'Search item, component or stat… (e.g. evasion, sange)',
         count:(n,t)=>`${n} of ${t} items`, empty:'No items found.', recent:'Recent:', clear:'clear', remove:'Remove',
         upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to open', tabItems:'Items', tabHeroes:'Heroes', tabTips:'Tips', hero:{ items:['Antiques','All 31 Midway of Madness Antique items, with recipes, stats and abilities. Hover or click a component to see its recipe.'], heroes:['Heroes','Recommended souvenirs and builds for every hero in Midway of Madness.'], tips:['Tips','Essential tips from the guide, grouped by role: carries, casters, frontline, supports and more.'] }, essTitle:'Essential tips', avoidWord:'Avoid', heroOpen:'Open in the hero guide', tipsCredit:'Tips from the guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> (r/DotA2), as organized by <a href="https://www.instagram.com/p/DhFciKBBYoe/">Dota 2 Brasil</a>. Click a hero to see the full build.', tipsTitle:'General tips', avoidHint:'Avoid this souvenir on this hero.', souvenir:'Souvenir', hph:'Search hero, souvenir or item…', emptyHero:'No heroes found.', heroCount:(n,t)=>`${n} of ${t} heroes`, heroCredit:'Hero guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Click the gold item names to see their recipe.', basicShort:'Basic shop item', noRecipeShort:'No shop recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
         footer:'Icons and names © Valve Corporation · Fan site, not affiliated with Valve.',
@@ -560,9 +568,20 @@ const stat = s => {
 };
 const kind = k => k === 'Passiva' ? 'pass' : k === 'Aura' ? 'aura' : '';
 
+// ---------- Favoritos (salvos no navegador) ----------
+const FAV_KEY = 'antiques-favorites';
+let favs = (() => { try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY)) || []); } catch { return new Set(); } })();
+const isFav = n => favs.has(n);
+function toggleFav(n) {
+  favs.has(n) ? favs.delete(n) : favs.add(n);
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch {}
+  render();
+}
+document.getElementById('grid').addEventListener('click', e => { const b = e.target.closest('.favbtn'); if (b) toggleFav(b.dataset.fav); });
 const card = x => { const L = tx(x), t = T(); return `
-  <div class="card">
+  <div class="card${isFav(x.n) ? ' faved' : ''}">
     <div class="top">
+      <button class="favbtn${isFav(x.n) ? ' on' : ''}" data-fav="${esc(x.n)}" aria-pressed="${isFav(x.n)}" title="${isFav(x.n) ? t.favDel : t.favAdd}">${isFav(x.n) ? '★' : '☆'}</button>
       <img class="icon" src="${CDN(x.i)}" alt="${esc(iname(x.n))}">
       <div class="title">
         <div class="name">${esc(iname(x.n))}${lang === 'pt' && UNOFFICIAL[x.n] ? '<sup title="Tradução não oficial">*</sup>' : ''}</div>${lang === 'pt' && iname(x.n) !== x.n ? `<div class="orig">${esc(x.n)}</div>` : ''}
@@ -677,8 +696,11 @@ const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const hay = x => norm([x.n, x.t, PT_NAME[x.n] || '', PT_NAME[x.t] || '', ...x.routes.flat().map(c => (ICON[typeof c === 'string' ? c : c.i] || []).join(' ')), ...x.s, ...x.a.flat(), ...(EN[x.n] ? [...EN[x.n].s, ...EN[x.n].a] : []), ...x.routes.flat().map(c => typeof c === 'string' ? c : c.i)].join(' ').replace(/_/g, ' '));
 function render() {
   const q = norm(document.getElementById('q').value.trim());
-  const list = items.filter(x => (filter === 'all' || (filter === 'up') === !!x.up) && (!q || hay(x).includes(q)));
-  document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">${T().empty}</div>`;
+  const list = items.filter(x => (filter === 'all' || (filter === 'fav' ? isFav(x.n) : (filter === 'up') === !!x.up)) && (!q || hay(x).includes(q)));
+  // favorites first
+  list.sort((a, b) => isFav(b.n) - isFav(a.n));
+  document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">${filter === 'fav' && !favs.size ? T().noFav : T().empty}</div>`;
+  document.querySelector('.bar button[data-f="fav"]').dataset.n = favs.size || '';
   document.getElementById('count').textContent = T().count(list.length, items.length);
 }
 document.querySelectorAll('.bar button[data-f]').forEach(b => b.onclick = () => {
