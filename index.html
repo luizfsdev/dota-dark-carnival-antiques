@@ -119,6 +119,9 @@
   .hsouv span { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: #a9c7f0; background: #23324a; border: 1px solid #3d5a85; border-radius: 8px; padding: 0 6px; margin-right: 3px; vertical-align: 1px; }
   .hbody p { font-size: 13.5px; line-height: 1.45; color: #d8cbb8; }
   .ilink { color: #f3c97a; font-weight: 600; border-bottom: 1px dotted #f3c97a; cursor: pointer; }
+  .iico { width: 30px; height: 22px; object-fit: cover; border-radius: 3px; border: 1px solid #000; vertical-align: -6px; margin: 0 4px 0 1px; }
+  .ilink.iicon { border: 0; display: block; }
+  .ilink.iicon img { width: 46px; height: 34px; object-fit: cover; border-radius: 4px; border: 1px solid #000; box-shadow: 0 0 0 1px #7fb6e0; display: block; }
   .ilink:hover, .ilink:focus { color: #fff; border-bottom-color: #fff; outline: none; }
   .hcredit { margin-top: 18px; font-size: 13px; color: #8f7f8a; text-align: center; }
   .hcredit a { color: #b9a98f; }
@@ -704,7 +707,10 @@ const HERO_SOUV = {"arc_warden":["blastfire_wraith","double_bubble"],"axe":["nis
 const HERO_AVOID = {"hoodwink":["squirrel_scope"]};
 const HERO_CDN = h => `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${h}.png`;
 // turns [[key]] into a clickable item name (opens the recipe popup)
-const linkItems = txt => esc(txt).replace(/\[\[([a-z_0-9]+)\]\]/g, (_, k) => `<span class="ilink" role="button" tabindex="0" data-item="${k}">${esc(nameOf(k))}</span>`);
+const linkItems = (txt, icon) => esc(txt).replace(/\[\[([a-z_0-9]+)\]\]/g, (_, k) => `<span class="ilink" role="button" tabindex="0" data-item="${k}">${icon ? `<img class="iico" src="${CDN(k)}" alt="">` : ''}${esc(nameOf(k))}</span>`);
+// item icons named in a tip, shown next to the souvenirs
+// (skips items the tip says to avoid: "sem [[x]]", "ao [[x]]")
+const tipItemIcons = txt => [...new Set([...txt.matchAll(/(\S+ )?\[\[([a-z_0-9]+)\]\]/g)].filter(m => !/^(sem|ao) $/i.test(m[1] || '')).map(m => m[2]))].map(k => `<span class="ilink iicon" role="button" tabindex="0" data-item="${k}" title="${esc(nameOf(k))}"><img src="${CDN(k)}" alt="${esc(nameOf(k))}"></span>`).join('');
 const souvIcon = (k, avoid) => `<span class="sv${avoid ? ' avoid' : ''}" tabindex="0" data-souv="${k}"${avoid ? ' data-avoid="1"' : ''}><img src="souvenirs/${k}.png" alt="${esc(SOUV[k][lang === 'pt' ? 0 : 1])}"></span>`;
 function renderHeroes() {
   const L = lang === 'pt' ? 0 : 1, t = T();
@@ -785,13 +791,13 @@ function renderDicas() {
   const heroName = h => (HEROES.find(x => x.h === h) || { n: h }).n;
   const svs = h => (HERO_SOUV[h] || []).map(k => souvIcon(k)).join('') + (HERO_AVOID[h] || []).map(k => souvIcon(k, true)).join('');
   document.getElementById('dicas').innerHTML =
-    `<div class="dgroup"><h3>${t.essTitle}</h3><table class="ess"><tbody>${DICAS.ess.map(r => `<tr><th>${esc(r[L])}</th><td>${linkItems(r[2 + L])}</td></tr>`).join('')}</tbody></table></div>` +
+    `<div class="dgroup"><h3>${t.essTitle}</h3><table class="ess"><tbody>${DICAS.ess.map(r => `<tr><th>${esc(r[L])}</th><td>${linkItems(r[2 + L], true)}</td></tr>`).join('')}</tbody></table></div>` +
     DICAS.groups.map(g => `<div class="dgroup"><h3>${esc(g.t[L])}</h3><div class="drows">${g.r.map(([h, pt, en]) => `
       <div class="drow">
         <img class="hpic" src="${HERO_CDN(h)}" alt="" loading="lazy" data-hero="${esc(heroName(h))}" title="${t.heroOpen}">
         <div class="dtxt">
-          <div class="dhead"><div class="hname" data-hero="${esc(heroName(h))}" title="${t.heroOpen}">${esc(heroName(h))}</div><div class="svs">${svs(h)}</div></div>
-          <p>${HERO_AVOID[h] ? `${t.avoidWord} ${esc(HERO_AVOID[h].map(k => SOUV[k][L]).join(', '))}. ` : ''}${linkItems(L ? en : pt)}</p>
+          <div class="dhead"><div class="hname" data-hero="${esc(heroName(h))}" title="${t.heroOpen}">${esc(heroName(h))}</div><div class="svs">${tipItemIcons(pt + ' ' + ((HEROES.find(x => x.h === h) || { t: [''] }).t[0]))}${svs(h)}</div></div>
+          <p>${HERO_AVOID[h] ? `${t.avoidWord} ${esc(HERO_AVOID[h].map(k => SOUV[k][L]).join(', '))}. ` : ''}${linkItems(L ? en : pt, true)}</p>
         </div>
       </div>`).join('')}</div></div>`).join('');
   document.getElementById('dcredit').innerHTML = t.tipsCredit;
