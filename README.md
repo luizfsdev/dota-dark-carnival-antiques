@@ -1,6 +1,6 @@
 # Antiques · Midway of Madness (Dota 2 Dark Carnival)
 
-Os 27 Antiques do modo Midway of Madness (evento Dark Carnival, patch 7.42a), com receitas, stats e habilidades em português e inglês. Tem filtro, busca, buscas recentes, troca de idioma e uma aba com dicas de lembranças e itens para cada herói.
+Os 31 Antiques do modo Midway of Madness (evento Dark Carnival, patch 7.42a), com receitas, stats e habilidades em português e inglês. Tem filtro, busca, buscas recentes, troca de idioma e uma aba com dicas de lembranças e itens para cada herói.
 
 Site: https://dota-dark-carnival-antiques.vercel.app/ (principal, com Vercel Web Analytics)
 Espelho: https://luizfsdev.github.io/dota-dark-carnival-antiques/
