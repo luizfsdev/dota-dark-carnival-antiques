@@ -5,6 +5,9 @@
 <title>Antiques – Midway of Madness (Dota 2 Dark Carnival)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" id="mdesc" content="Todos os 31 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #120d14; }
@@ -180,6 +183,105 @@
     header .right { width: 100%; justify-content: space-between; }
     header h1 { font-size: 26px; }
   }
+  /* ================= Theme: dark grey, inspired by dota2.com ================= */
+  :root { --accent: #e8553e; --panel: #1b1c1e; --panel2: #232527; --line: rgba(255,255,255,.08); --txt: #e6e6e6; --muted: #9a9a9a; --serif: "Cinzel", Georgia, serif; }
+  html, body { background: #000; }
+  body { max-width: none; padding: 0; font-family: "Noto Sans", "Segoe UI", Arial, sans-serif; color: var(--txt);
+         background: radial-gradient(ellipse 90% 520px at 50% 0, #4a525c 0, #202326 55%, transparent 100%), linear-gradient(#0d0e10, #000 900px); background-color: #000; }
+  section, footer, .hero { max-width: 1400px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; }
+  .topnav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            padding: 0 40px; background: linear-gradient(rgba(0,0,0,.92), rgba(0,0,0,.7)); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav .brand { font-family: var(--serif); font-weight: 800; letter-spacing: 3px; font-size: 15px; color: #bdbdbd; text-transform: uppercase; white-space: nowrap; }
+  .tabs { margin: 0; border: 0; gap: 34px; }
+  .tabs button { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 3px; color: #c4c4c4; padding: 22px 0 17px; border-bottom: 3px solid transparent; text-transform: uppercase; }
+  .tabs button:hover { color: #fff; }
+  .tabs button.on { color: #fff; border-bottom-color: var(--accent); }
+  .flag { border-radius: 2px; }
+  .flag.on { border-color: #e6e6e6; }
+  header.hero { display: block; text-align: center; border: 0; padding-top: 58px; padding-bottom: 38px; margin: 0; }
+  .hero h1 { font-family: var(--serif); font-size: 62px; font-weight: 800; letter-spacing: 4px; color: #fff; text-transform: uppercase; line-height: 1.05; text-shadow: 0 3px 24px rgba(0,0,0,.65); }
+  .hero p { max-width: 820px; margin: 16px auto 0; font-size: 18px; line-height: 1.5; color: #d2d2d2; }
+  .hero .badge { display: inline-block; margin-top: 18px; background: rgba(90,90,90,.75); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 5px 12px; }
+
+  /* filter panel + boxed tabs */
+  .bar { background: rgba(0,0,0,.45); border: 1px solid var(--line); padding: 18px 20px; gap: 0; border-radius: 2px; }
+  .bar button { border-radius: 0; border: 0; border-top: 2px solid transparent; background: #222; color: #828282; font-weight: 700; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; padding: 13px 22px; }
+  .bar button:hover { color: #d0d0d0; }
+  .bar button.on { background: #313131; color: #fff; border-top-color: #646566; border-color: #646566; }
+  .bar input { border-radius: 0; border: 1px solid transparent; background: #25282a; color: #fff; padding: 12px 16px; font-size: 15px; margin-left: 16px; }
+  #tab-heroes .bar input { margin-left: 0; }
+  .bar input:focus { outline: 0; border-color: #6a6a6a; }
+  .count { color: var(--muted); margin-left: 16px; letter-spacing: 1px; }
+  .recent { margin: 12px 0 22px; }
+  .recent .lbl, .recent .clear { color: var(--muted); }
+  .chip { border-radius: 0; background: #25282a; border-color: #3a3c3e; }
+  .chip button { color: #ddd; }
+  .chip button.del { color: #888; }
+  .grid, .hgrid, #dicas { margin-top: 24px; }
+
+  /* cards */
+  .card, .hcard, .drow, .tips { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 8px 28px rgba(0,0,0,.55); }
+  .card:hover, .hcard:hover, .drow:hover { border-color: rgba(255,255,255,.18); }
+  .top { background: linear-gradient(90deg, rgba(255,255,255,.06), transparent); }
+  .icon, .hpic { border-radius: 2px; box-shadow: 0 0 0 1px #3c3c3c; }
+  .name { font-family: var(--serif); font-weight: 700; letter-spacing: 1px; font-size: 21px; }
+  .hname { font-family: var(--serif); font-weight: 700; letter-spacing: 1px; }
+  .orig { color: #8a8a8a; }
+  .tag { border-radius: 0; background: #2c2d2f; border-color: #444; color: #bbb; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .tag.up { background: #1e2a38; border-color: #3a5069; color: #a9c7f0; }
+  .route img { border-radius: 2px; box-shadow: 0 0 0 1px #3a3a3a; }
+  .route .x2 { background: var(--accent); border-radius: 0; }
+  .plus { color: #6f6f6f; }
+  .or, .count, .empty { color: var(--muted); }
+  .stats { background: rgba(0,0,0,.28); border-top-color: #2a2b2d; }
+  .stats li span { color: #b8b8b8; }
+  .ab, .ab + .ab { border-top-color: #2a2b2d; }
+  .ab h4 { color: #fff; letter-spacing: .5px; }
+  .ab h4 em { border-radius: 0; letter-spacing: 1.5px; background: #4a2620; color: #f2a493; }
+  .ab h4 em.pass { background: #23331f; color: #a8d7a0; }
+  .ab h4 em.aura { background: #1e2a38; color: #a9c7f0; }
+  .ab p, .hbody p, .drow p, .tips li, .ess td { color: #c9c9c9; }
+  .sv img, .ilink.iicon img, .iico { border-radius: 2px; }
+  .hsouv span { border-radius: 0; background: #1e2a38; border-color: #3a5069; }
+
+  /* section headings */
+  .tips h3, .dgroup h3 { font-family: var(--serif); color: #fff; font-size: 22px; letter-spacing: 3px; font-weight: 700; margin-bottom: 14px;
+                         display: flex; align-items: center; gap: 16px; }
+  .tips h3::after, .dgroup h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.2), transparent); }
+  .tips { padding: 18px 22px; }
+  .ess { border-spacing: 0 4px; }
+  .ess th { background: #313131; color: #fff; border-radius: 0; font-family: var(--serif); letter-spacing: 2px; font-size: 14px; border-top: 2px solid #646566; }
+  .ess td { background: rgba(0,0,0,.45); border-radius: 0; border: 1px solid var(--line); border-left: 0; }
+  .dgroup { margin-bottom: 34px; }
+
+  /* popup + hover card */
+  .pop { background: rgba(0,0,0,.78); }
+  .pop-box { background: linear-gradient(180deg, #26282b, #18191b); border: 1px solid #454545; border-radius: 2px; }
+  .pop-head { background: linear-gradient(90deg, rgba(255,255,255,.07), transparent); }
+  .pop-close, .pop-back { border-radius: 2px; border-color: #4a4a4a; color: #ddd; }
+  .pop-close:hover, .pop-back:hover { background: #3a3a3a; }
+  .pop h5 { font-family: var(--serif); color: #fff; letter-spacing: 2px; font-size: 13px; }
+  .hov { background: #0c0d0e; border-color: #5a5a5a; border-radius: 2px; }
+  .route .ri::after { border-radius: 2px; border-color: #5a5a5a; background: #0c0d0e; }
+  .route .ri::before { border-top-color: #5a5a5a; }
+
+  footer { text-align: center; color: #777; margin-top: 40px; padding-top: 26px; padding-bottom: 34px; border-top: 1px solid #1f1f1f; }
+  footer a, .hcredit a { color: #b0b0b0; }
+  .hcredit { color: #808080; margin-bottom: 10px; }
+  @media (max-width: 900px) {
+    section, footer, .hero { padding-left: 14px; padding-right: 14px; }
+    .topnav { padding: 0 14px; flex-wrap: wrap; gap: 0 12px; }
+    .topnav .brand { display: none; }
+    .tabs { gap: 20px; }
+    .tabs button { font-size: 15px; letter-spacing: 2px; padding: 16px 0 12px; }
+    header.hero { padding-top: 30px; padding-bottom: 22px; }
+    .hero h1 { font-size: 36px; letter-spacing: 2px; }
+    .hero p { font-size: 15px; }
+    .bar { padding: 12px; }
+    .bar button { padding: 10px 12px; letter-spacing: 1.5px; font-size: 12px; }
+    .bar input { margin: 10px 0 0; flex-basis: 100%; }
+    .count { margin: 8px 0 0; }
+  }
 </style>
 <!-- Vercel Web Analytics: only runs when the site is served by Vercel -->
 <script>
@@ -190,21 +292,23 @@
 </script>
 </head>
 <body>
-<header>
-  <h1>Antiques · Midway of Madness</h1>
-  <div class="right">
-    <div class="sub">Dota 2 · Dark Carnival — Midway of Madness · Patch 7.42a</div>
-    <div class="langs" role="group" aria-label="Idioma / Language">
+<div class="topnav">
+  <div class="brand">Midway of Madness</div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="items" id="tab-btn-items"></button>
+    <button role="tab" data-tab="heroes" id="tab-btn-heroes"></button>
+    <button role="tab" data-tab="tips" id="tab-btn-tips"></button>
+  </nav>
+  <div class="langs" role="group" aria-label="Idioma / Language">
       <button class="flag" data-lang="pt" title="Português" aria-label="Português"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#009c3b"/><path d="M14 2.4 25.6 10 14 17.6 2.4 10z" fill="#ffdf00"/><circle cx="14" cy="10" r="4.7" fill="#002776"/><path d="M9.5 9.2c3.1-.7 6.4-.2 9 1.4" stroke="#fff" stroke-width=".9" fill="none"/></svg></button>
       <button class="flag" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#b22234"/><path d="M0 2.31h28M0 5.38h28M0 8.46h28M0 11.54h28M0 14.62h28M0 17.69h28" stroke="#fff" stroke-width="1.54"/><rect width="11.2" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".55"/><circle cx="5.6" cy="2" r=".55"/><circle cx="9.2" cy="2" r=".55"/><circle cx="3.8" cy="4.2" r=".55"/><circle cx="7.4" cy="4.2" r=".55"/><circle cx="2" cy="6.4" r=".55"/><circle cx="5.6" cy="6.4" r=".55"/><circle cx="9.2" cy="6.4" r=".55"/><circle cx="3.8" cy="8.6" r=".55"/><circle cx="7.4" cy="8.6" r=".55"/></g></svg></button>
     </div>
-  </div>
+</div>
+<header class="hero">
+  <h1 id="htitle"></h1>
+  <p id="hsub"></p>
+  <div class="badge">Dark Carnival · Patch 7.42a</div>
 </header>
-<nav class="tabs" role="tablist">
-  <button role="tab" data-tab="items" id="tab-btn-items"></button>
-  <button role="tab" data-tab="heroes" id="tab-btn-heroes"></button>
-  <button role="tab" data-tab="tips" id="tab-btn-tips"></button>
-</nav>
 <section id="tab-items">
 <div class="bar">
   <button data-f="all" class="on">Todos</button>
@@ -418,12 +522,12 @@ const cname = i => {                                                  // compone
 const UI = {
   pt: { all:'Todos', final:'Finais', up:'Melhoráveis', ph:'Buscar item, componente ou stat… (ex: evasão, sange)',
         count:(n,t)=>`${n} de ${t} itens`, empty:'Nenhum item encontrado.', recent:'Recentes:', clear:'limpar', remove:'Remover',
-        upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para abrir', tabItems:'Itens', tabHeroes:'Heróis', tabTips:'Dicas', essTitle:'Dicas essenciais', avoidWord:'Evite', heroOpen:'Ver no guia de heróis', tipsCredit:'Dicas do guia de <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> (r/DotA2), organizadas pela <a href="https://www.instagram.com/p/DhFciKBBYoe/">Dota 2 Brasil</a>. Clique num herói para ver a build completa.', tipsTitle:'Dicas gerais', avoidHint:'Evite esta lembrança neste herói.', souvenir:'Lembrança', hph:'Buscar herói, lembrança ou item…', emptyHero:'Nenhum herói encontrado.', heroCount:(n,t)=>`${n} de ${t} heróis`, heroCredit:'Guia de heróis por <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Clique nos itens em dourado para ver a receita.', basicShort:'Item básico da loja', noRecipeShort:'Sem receita na loja', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
+        upTo:'Melhora para', recipes:n=>`${n} receitas`, recipe:'Receita', basic:'Item básico: comprado direto na loja.', noRecipe:'Sem receita na loja (item especial).', usedIn:'Usado em', back:'Voltar', close:'Fechar', total:'Custo total', clickHint:'clique para abrir', tabItems:'Itens', tabHeroes:'Heróis', tabTips:'Dicas', hero:{ items:['Antiques','Os 31 itens Antique do Midway of Madness, com receitas, stats e habilidades. Passe o mouse ou clique num componente para ver a receita.'], heroes:['Heróis','Lembranças e builds recomendadas para cada herói no Midway of Madness.'], tips:['Dicas','Dicas essenciais do guia, organizadas por função: carries, conjuradores, linha de frente, suportes e mais.'] }, essTitle:'Dicas essenciais', avoidWord:'Evite', heroOpen:'Ver no guia de heróis', tipsCredit:'Dicas do guia de <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> (r/DotA2), organizadas pela <a href="https://www.instagram.com/p/DhFciKBBYoe/">Dota 2 Brasil</a>. Clique num herói para ver a build completa.', tipsTitle:'Dicas gerais', avoidHint:'Evite esta lembrança neste herói.', souvenir:'Lembrança', hph:'Buscar herói, lembrança ou item…', emptyHero:'Nenhum herói encontrado.', heroCount:(n,t)=>`${n} de ${t} heróis`, heroCredit:'Guia de heróis por <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Clique nos itens em dourado para ver a receita.', basicShort:'Item básico da loja', noRecipeShort:'Sem receita na loja', or:'ou', kinds:{Ativa:'Ativa',Passiva:'Passiva',Aura:'Aura'},
         footer:'Nomes em português: oficiais da Valve (dota2.com); * = tradução não oficial, item ainda sem nome em PT-BR no jogo.<br>Ícones e nomes © Valve Corporation · Site de fã, sem afiliação com a Valve.',
         desc:'Todos os 31 Antiques do Midway of Madness (Dota 2 Dark Carnival) com receitas, stats e habilidades em português.' },
   en: { all:'All', final:'Final', up:'Upgradable', ph:'Search item, component or stat… (e.g. evasion, sange)',
         count:(n,t)=>`${n} of ${t} items`, empty:'No items found.', recent:'Recent:', clear:'clear', remove:'Remove',
-        upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to open', tabItems:'Items', tabHeroes:'Heroes', tabTips:'Tips', essTitle:'Essential tips', avoidWord:'Avoid', heroOpen:'Open in the hero guide', tipsCredit:'Tips from the guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> (r/DotA2), as organized by <a href="https://www.instagram.com/p/DhFciKBBYoe/">Dota 2 Brasil</a>. Click a hero to see the full build.', tipsTitle:'General tips', avoidHint:'Avoid this souvenir on this hero.', souvenir:'Souvenir', hph:'Search hero, souvenir or item…', emptyHero:'No heroes found.', heroCount:(n,t)=>`${n} of ${t} heroes`, heroCredit:'Hero guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Click the gold item names to see their recipe.', basicShort:'Basic shop item', noRecipeShort:'No shop recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
+        upTo:'Upgrades to', recipes:n=>`${n} recipes`, recipe:'Recipe', basic:'Basic item: bought straight from the shop.', noRecipe:'No shop recipe (special item).', usedIn:'Used in', back:'Back', close:'Close', total:'Total cost', clickHint:'click to open', tabItems:'Items', tabHeroes:'Heroes', tabTips:'Tips', hero:{ items:['Antiques','All 31 Midway of Madness Antique items, with recipes, stats and abilities. Hover or click a component to see its recipe.'], heroes:['Heroes','Recommended souvenirs and builds for every hero in Midway of Madness.'], tips:['Tips','Essential tips from the guide, grouped by role: carries, casters, frontline, supports and more.'] }, essTitle:'Essential tips', avoidWord:'Avoid', heroOpen:'Open in the hero guide', tipsCredit:'Tips from the guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> (r/DotA2), as organized by <a href="https://www.instagram.com/p/DhFciKBBYoe/">Dota 2 Brasil</a>. Click a hero to see the full build.', tipsTitle:'General tips', avoidHint:'Avoid this souvenir on this hero.', souvenir:'Souvenir', hph:'Search hero, souvenir or item…', emptyHero:'No heroes found.', heroCount:(n,t)=>`${n} of ${t} heroes`, heroCredit:'Hero guide by <a href="https://www.reddit.com/user/Dreipperpants/">u/Dreipperpants</a> via r/DotA2. Click the gold item names to see their recipe.', basicShort:'Basic shop item', noRecipeShort:'No shop recipe', or:'or', kinds:{Ativa:'Active',Passiva:'Passive',Aura:'Aura'},
         footer:'Icons and names © Valve Corporation · Fan site, not affiliated with Valve.',
         desc:'All 31 Midway of Madness Antiques (Dota 2 Dark Carnival) with recipes, stats and abilities.' },
 };
@@ -811,7 +915,10 @@ document.getElementById('dicas').addEventListener('click', e => {
 });
 
 // ---------- Tabs (Items / Heroes / Tips), remembered in the URL hash ----------
+let curTab = 'items';
+const updHero = () => { const [h, p] = T().hero[curTab]; document.getElementById('htitle').textContent = h; document.getElementById('hsub').textContent = p; };
 function setTab(tab) {
+  curTab = tab; updHero();
   ['items', 'heroes', 'tips'].forEach(k => document.getElementById('tab-' + k).hidden = tab !== k);
   document.querySelectorAll('.tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
   const h = { heroes: '#herois', tips: '#dicas' }[tab] || '';
@@ -833,6 +940,7 @@ function applyLang() {
   document.getElementById('tab-btn-items').textContent = t.tabItems;
   document.getElementById('tab-btn-heroes').textContent = t.tabHeroes;
   document.getElementById('tab-btn-tips').textContent = t.tabTips;
+  updHero();
   document.getElementById('hq').placeholder = t.hph;
   renderHeroes(); updHeroCount(); renderDicas();
   if (!document.getElementById('pop').hidden) showPop(popStack[popStack.length - 1], false);
